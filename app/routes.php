@@ -34,20 +34,28 @@ Flight::route('GET /clients/@id', function ($id) {
 
 Flight::route('GET /clients/@id/edit', function ($id) {
     requireLogin();
+    requireAnyRole(['gestionnaire', 'administrateur']);
     (new CustomerController())->editForm($id);
 });
 
 Flight::route('POST /clients/@id/edit', function ($id) {
     requireLogin();
+    requireAnyRole(['gestionnaire', 'administrateur']);
     (new CustomerController())->edit($id);
 });
 
 Flight::route('GET /clients/@id/delete', function ($id) {
     requireLogin();
+    requireAnyRole(['gestionnaire', 'administrateur']);
     (new CustomerController())->deleteForm($id);
 });
 
 Flight::route('POST /clients/@id/delete', function ($id) {
     requireLogin();
+    requireAnyRole(['gestionnaire', 'administrateur']);
     (new CustomerController())->delete($id);
+});
+
+Flight::map('notFound', function () {
+    Flight::render('404');
 });

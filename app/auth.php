@@ -39,3 +39,11 @@ function requireRole($role)
         Flight::halt(403, '<h1>403 - Acces refuse</h1><p><a href="/">Retour</a></p>');
     }
 }
+
+function requireAnyRole($roles)
+{
+    $user = currentUser();
+    if ($user === null || !in_array($user['role'], $roles)) {
+        Flight::halt(403, '<h1>403 - Acces refuse</h1><p><a href="/">Retour</a></p>');
+    }
+}

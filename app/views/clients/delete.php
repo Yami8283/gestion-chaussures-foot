@@ -1,3 +1,4 @@
+<?php require __DIR__ . '/../header.php'; ?>
 <h1>Supprimer le client</h1>
 <p>Confirmer la suppression de <?= $customer['first_name'] . ' ' . $customer['last_name'] ?> ?</p>
 
@@ -6,3 +7,4 @@
 </form>
 
 <p><a href="/clients/<?= $customer['id'] ?>">Annuler</a></p>
+<?php require __DIR__ . '/../footer.php'; ?>

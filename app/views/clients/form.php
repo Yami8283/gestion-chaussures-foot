@@ -1,3 +1,4 @@
+<?php require __DIR__ . '/../header.php'; ?>
 <h1><?= $customer && isset($customer['id']) ? 'Modifier un client' : 'Nouveau client' ?></h1>
 
 <?php if (count($errors) > 0): ?>
@@ -22,3 +23,4 @@ $action = $id ? '/clients/' . $id . '/edit' : '/clients/new';
     <p>Adresse : <input type="text" name="address" value="<?= htmlspecialchars($values['address']) ?>"></p>
     <p><button type="submit">Enregistrer</button> <a href="/">Annuler</a></p>
 </form>
+<?php require __DIR__ . '/../footer.php'; ?>

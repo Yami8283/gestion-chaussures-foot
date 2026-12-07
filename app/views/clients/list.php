@@ -1,5 +1,5 @@
+<?php require __DIR__ . '/../header.php'; ?>
 <h1>Liste des clients</h1>
-<?php startSession(); $u = currentUser(); ?>
 <p>Connecte : <?= $u['name'] ?> (<?= $u['role'] ?>) — <a href="/logout">Se deconnecter</a></p>
 <p><a href="/clients/new">Ajouter un client</a></p>
 
@@ -19,3 +19,4 @@
         <?php endforeach; ?>
     </table>
 <?php endif; ?>
+<?php require __DIR__ . '/../footer.php'; ?>
