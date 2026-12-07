@@ -1,17 +1,14 @@
 <?php
 
 require __DIR__ . '/db.php';
+require __DIR__ . '/models/Customer.php';
+require __DIR__ . '/controllers/CustomerController.php';
 
-Flight::route('GET /', function () {
-    $pdo = getDb();
-    $customers = $pdo->query('SELECT * FROM customers ORDER BY id')->fetchAll();
-
-    $html = '<h1>Liste des clients</h1>';
-    $html .= '<ul>';
-    foreach ($customers as $c) {
-        $html .= '<li>' . $c['id'] . ' - ' . $c['first_name'] . ' ' . $c['last_name'] . ' (' . $c['email'] . ')</li>';
-    }
-    $html .= '</ul>';
-
-    echo $html;
-});
+Flight::route('GET /', [CustomerController::class, 'index']);
+Flight::route('GET /clients/new', [CustomerController::class, 'createForm']);
+Flight::route('POST /clients/new', [CustomerController::class, 'create']);
+Flight::route('GET /clients/@id', [CustomerController::class, 'show']);
+Flight::route('GET /clients/@id/edit', [CustomerController::class, 'editForm']);
+Flight::route('POST /clients/@id/edit', [CustomerController::class, 'edit']);
+Flight::route('GET /clients/@id/delete', [CustomerController::class, 'deleteForm']);
+Flight::route('POST /clients/@id/delete', [CustomerController::class, 'delete']);
