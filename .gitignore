@@ -1,0 +1,6 @@
+/vendor/
+/data/*.db
+/data/*.sqlite
+.env
+.DS_Store
+Thumbs.db
