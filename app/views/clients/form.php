@@ -1,5 +1,5 @@
 <?php require __DIR__ . '/../header.php'; ?>
-<p><a href="/">Clients</a> &gt; <?= $customer && isset($customer['id']) ? 'Modifier' : 'Nouveau' ?></p>
+<p class="breadcrumb"><a href="/">Clients</a> &gt; Jean Rakoto</p>
 <h1><?= $customer && isset($customer['id']) ? 'Modifier un client' : 'Nouveau client' ?></h1>
 
 <?php
@@ -13,25 +13,25 @@ $action = $id ? '/clients/' . $id . '/edit' : '/clients/new';
         Prenom :
         <input type="text" name="first_name" value="<?= htmlspecialchars($values['first_name']) ?>">
         <?php if (isset($errors['first_name'])): ?>
-            <span style="color:red">✖ <?= $errors['first_name'] ?></span>
+            <span class="error">✖ <?= $errors['name'] ?></span>
         <?php endif; ?>
     </p>
     <p>
         Nom :
         <input type="text" name="last_name" value="<?= htmlspecialchars($values['last_name']) ?>">
         <?php if (isset($errors['last_name'])): ?>
-            <span style="color:red">✖ <?= $errors['last_name'] ?></span>
+            <span class="error">✖ <?= $errors['name'] ?></span>
         <?php endif; ?>
     </p>
     <p>
         Email :
         <input type="text" name="email" value="<?= htmlspecialchars($values['email']) ?>">
         <?php if (isset($errors['email'])): ?>
-            <span style="color:red">✖ <?= $errors['email'] ?></span>
+           <span class="error">✖ <?= $errors['name'] ?></span>
         <?php endif; ?>
     </p>
     <p>Telephone : <input type="text" name="phone" value="<?= htmlspecialchars($values['phone']) ?>"></p>
     <p>Adresse : <input type="text" name="address" value="<?= htmlspecialchars($values['address']) ?>"></p>
-    <p><button type="submit">Enregistrer</button> <a href="/">Annuler</a></p>
+     <button type="submit" class="btn">Enregistrer</button>
 </form>
 <?php require __DIR__ . '/../footer.php'; ?>

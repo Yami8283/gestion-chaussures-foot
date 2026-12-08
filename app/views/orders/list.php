@@ -45,16 +45,14 @@
             </tr>
         <?php endforeach; ?>
     </table>
-        <p>
-        <?php if ($page > 1): ?>
-            <a href="/orders?page=<?= $page - 1 ?>&sort=<?= $sort ?>&dir=<?= $dir ?>&q=<?= urlencode($q) ?>&status=<?= urlencode($status) ?>">Precedent</a>
-        <?php endif; ?>
-
-        Page <?= $page ?> / <?= $totalPages ?> (<?= $total ?> commandes)
-
-        <?php if ($page < $totalPages): ?>
-            <a href="/orders?page=<?= $page + 1 ?>&sort=<?= $sort ?>&dir=<?= $dir ?>&q=<?= urlencode($q) ?>&status=<?= urlencode($status) ?>">Suivant</a>
-        <?php endif; ?>
-    </p>
+        <div class="pagination">
+    <?php if ($page > 1): ?>
+        <a href="/orders?page=<?= $page - 1 ?>&sort=<?= $sort ?>&dir=<?= $dir ?>&q=<?= urlencode($q) ?>&status=<?= urlencode($status) ?>">Precedent</a>
+    <?php endif; ?>
+    <span>Page <?= $page ?> / <?= $totalPages ?> (<?= $total ?> clients)</span>
+    <?php if ($page < $totalPages): ?>
+        <a href="/orders?page=<?= $page + 1 ?>&sort=<?= $sort ?>&dir=<?= $dir ?>&q=<?= urlencode($q) ?>&status=<?= urlencode($status) ?>">Suivant</a>
+    <?php endif; ?>
+</div>
 <?php endif; ?>
 <?php require __DIR__ . '/../footer.php'; ?>

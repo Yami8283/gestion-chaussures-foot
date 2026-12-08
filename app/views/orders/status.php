@@ -1,5 +1,5 @@
 <?php require __DIR__ . '/../header.php'; ?>
-<p><a href="/orders">Commandes</a> &gt; <a href="/orders/<?= $order['id'] ?>">Commande #<?= $order['id'] ?></a> &gt; Changer le statut</p>
+<p class="breadcrumb"><a href="/">Clients</a> &gt; Jean Rakoto</p>
 <h1>Changer le statut de la commande #<?= $order['id'] ?></h1>
 
 <p>Statut actuel : <strong><?= $order['status'] ?></strong></p>

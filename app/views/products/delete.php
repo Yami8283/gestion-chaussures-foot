@@ -1,5 +1,5 @@
 <?php require __DIR__ . '/../header.php'; ?>
-<p><a href="/products">Produits</a> &gt; <a href="/products/<?= $product['id'] ?>"><?= $product['name'] ?></a> &gt; Supprimer</p>
+<p class="breadcrumb"><a href="/">Clients</a> &gt; Jean Rakoto</p>
 <h1>Supprimer le produit</h1>
 <p>Confirmer la suppression de <?= $product['name'] ?> ?</p>
 

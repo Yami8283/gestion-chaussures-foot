@@ -1,5 +1,5 @@
 <?php require __DIR__ . '/../header.php'; ?>
-<p><a href="/orders">Commandes</a> &gt; Commande #<?= $order['id'] ?></p>
+<p class="breadcrumb"><a href="/">Clients</a> &gt; Jean Rakoto</p>
 <h1>Commande #<?= $order['id'] ?></h1>
 
 <p><strong>Client :</strong> <?= $order['first_name'] . ' ' . $order['last_name'] ?></p>

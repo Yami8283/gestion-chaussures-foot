@@ -8,7 +8,7 @@
 <form method="post" action="/login">
     <p>Email : <input type="text" name="email" value="<?= htmlspecialchars($email) ?>"></p>
     <p>Mot de passe : <input type="password" name="password"></p>
-    <p><button type="submit">Se connecter</button></p>
+   <button type="submit" class="btn">Se connecter</button>
 </form>
 
 <p><a href="/register">Creer un compte</a></p>

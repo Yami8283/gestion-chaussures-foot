@@ -14,10 +14,24 @@
 </form>
 
 <table>
-    <tr><th>Clients (total)</th><td><?= $customerCount ?></td></tr>
-    <tr><th>Produits (total)</th><td><?= $productCount ?></td></tr>
-    <tr><th>Commandes (<?= $period ?> jours)</th><td><?= $orderCount ?></td></tr>
-    <tr><th>Chiffre d'affaires (<?= $period ?> jours)</th><td><?= number_format($orderTotal, 2) ?> EUR</td></tr>
+    <div class="grid">
+    <div class="stat">
+        <div class="value"><?= $customerCount ?></div>
+        <div class="label">Clients</div>
+    </div>
+    <div class="stat">
+        <div class="value"><?= $productCount ?></div>
+        <div class="label">Produits</div>
+    </div>
+    <div class="stat">
+        <div class="value"><?= $orderCount ?></div>
+        <div class="label">Commandes (<?= $period ?> j)</div>
+    </div>
+    <div class="stat">
+        <div class="value"><?= number_format($orderTotal, 2) ?> EUR</div>
+        <div class="label">Chiffre d'affaires</div>
+    </div>
+</div>
 </table>
 
 <h2>Commandes par statut (<?= $period ?> jours)</h2>
@@ -28,18 +42,12 @@
     <tr><td>delivered</td><td><?= $statusCounts['delivered'] ?></td></tr>
     <tr><td>cancelled</td><td><?= $statusCounts['cancelled'] ?></td></tr>
 </table>
-<h2>Graphique : commandes par statut</h2>
-<?php
-$max = max($statusCounts);
-if ($max === 0) {
-    $max = 1;
-}
-?>
-<div style="border:1px solid #999; padding:10px;">
+<h2>Commandes par statut</h2>
+<div class="card">
     <?php foreach ($statusCounts as $label => $value): ?>
-        <div style="margin:5px 0;">
+        <div style="margin:8px 0;">
             <span style="display:inline-block; width:100px;"><?= $label ?></span>
-            <span style="display:inline-block; height:20px; width:<?= ($value / $max) * 300 ?>px; background:#4a90d9;"></span>
+            <span class="bar" style="display:inline-block; width:<?= ($value / max(1, max($statusCounts))) * 300 ?>px;"></span>
             <span><?= $value ?></span>
         </div>
     <?php endforeach; ?>

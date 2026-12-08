@@ -8,31 +8,31 @@
         Nom :
         <input type="text" name="name" value="<?= htmlspecialchars($values['name']) ?>">
         <?php if (isset($errors['name'])): ?>
-            <span style="color:red">✖ <?= $errors['name'] ?></span>
+           <span class="error">✖ <?= $errors['name'] ?></span>
         <?php endif; ?>
     </p>
     <p>
         Email :
         <input type="text" name="email" value="<?= htmlspecialchars($values['email']) ?>">
         <?php if (isset($errors['email'])): ?>
-            <span style="color:red">✖ <?= $errors['email'] ?></span>
+            <span class="error">✖ <?= $errors['name'] ?></span>
         <?php endif; ?>
     </p>
     <p>
         Mot de passe :
         <input type="password" name="password">
         <?php if (isset($errors['password'])): ?>
-            <span style="color:red">✖ <?= $errors['password'] ?></span>
+           <span class="error">✖ <?= $errors['name'] ?></span>
         <?php endif; ?>
     </p>
     <p>
         Confirmer :
         <input type="password" name="password_confirm">
         <?php if (isset($errors['password_confirm'])): ?>
-            <span style="color:red">✖ <?= $errors['password_confirm'] ?></span>
+            <span class="error">✖ <?= $errors['name'] ?></span>
         <?php endif; ?>
     </p>
-    <p><button type="submit">S'inscrire</button></p>
+    <button type="submit" class="btn">S'inscrire</button>
 </form>
 
 <p><a href="/login">Deja un compte ? Se connecter</a></p>

@@ -1,3 +1,4 @@
+</main>
 <script>
 function disableButton(form) {
     var btn = form.querySelector('button[type="submit"]');

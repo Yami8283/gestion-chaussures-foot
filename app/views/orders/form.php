@@ -1,5 +1,5 @@
 <?php require __DIR__ . '/../header.php'; ?>
-<p><a href="/orders">Commandes</a> &gt; Nouvelle commande</p>
+<p class="breadcrumb"><a href="/">Clients</a> &gt; Jean Rakoto</p>
 <h1>Nouvelle commande</h1>
 
 <?php if (count($errors) > 0): ?>

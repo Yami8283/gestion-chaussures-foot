@@ -1,5 +1,5 @@
 <?php require __DIR__ . '/../header.php'; ?>
-<p><a href="/products">Produits</a> &gt; <?= $product['name'] ?></p>
+<p class="breadcrumb"><a href="/">Clients</a> &gt; Jean Rakoto</p>
 <h1>Fiche produit</h1>
 
 <p><strong>ID :</strong> <?= $product['id'] ?></p>
