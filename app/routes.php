@@ -120,6 +120,16 @@ Flight::route('GET /orders', function () {
     (new OrderController())->index();
 });
 
+Flight::route('GET /orders/new', function () {
+    requireLogin();
+    (new OrderController())->createForm();
+});
+
+Flight::route('POST /orders/new', function () {
+    requireLogin();
+    (new OrderController())->create();
+});
+
 Flight::route('GET /orders/@id', function ($id) {
     requireLogin();
     (new OrderController())->show($id);
