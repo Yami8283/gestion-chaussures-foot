@@ -24,6 +24,8 @@ class AuthController
         }
 
         $_SESSION['user_id'] = $user['id'];
+                setFlash('Connexion reussie.');
+                
         Flight::redirect('/');
     }
 
@@ -56,32 +58,32 @@ class AuthController
             password_hash($_POST['password'], PASSWORD_DEFAULT),
             'utilisateur'
         ]);
-
+        setFlash('Compte cree. Vous pouvez vous connecter.');
         Flight::redirect('/login');
     }
 
-    private function validateRegister($data)
+        private function validateRegister($data)
     {
         $errors = [];
 
         if (trim($data['name']) === '') {
-            $errors[] = 'Le nom est obligatoire.';
+            $errors['name'] = 'Le nom est obligatoire.';
         }
         if (trim($data['email']) === '' || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-            $errors[] = 'L\'email n\'est pas valide.';
+            $errors['email'] = 'L\'email n\'est pas valide.';
         }
         if (strlen($data['password']) < 6) {
-            $errors[] = 'Le mot de passe doit faire au moins 6 caracteres.';
+            $errors['password'] = 'Le mot de passe doit faire au moins 6 caracteres.';
         }
         if ($data['password'] !== $data['password_confirm']) {
-            $errors[] = 'Les deux mots de passe ne correspondent pas.';
+            $errors['password_confirm'] = 'Les deux mots de passe ne correspondent pas.';
         }
 
         $pdo = getDb();
         $stmt = $pdo->prepare('SELECT id FROM users WHERE email = ?');
         $stmt->execute([$data['email']]);
         if ($stmt->fetch()) {
-            $errors[] = 'Cet email est deja utilise.';
+            $errors['email'] = 'Cet email est deja utilise.';
         }
 
         return $errors;

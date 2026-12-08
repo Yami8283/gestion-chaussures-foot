@@ -55,6 +55,7 @@ class CustomerController
         }
 
         Customer::create($_POST);
+        setFlash('Client cree avec succes.');
         Flight::redirect('/');
     }
 
@@ -81,6 +82,7 @@ class CustomerController
         }
 
         Customer::update($id, $_POST);
+        setFlash('Client modifie avec succes.');
         Flight::redirect('/clients/' . $id);
     }
 
@@ -98,21 +100,22 @@ class CustomerController
     public function delete($id)
     {
         Customer::softDelete($id);
+        setFlash('Client supprime.');
         Flight::redirect('/');
     }
 
-    private function validate($data)
+       private function validate($data)
     {
         $errors = [];
 
         if (trim($data['first_name']) === '') {
-            $errors[] = 'Le prenom est obligatoire.';
+            $errors['first_name'] = 'Le prenom est obligatoire.';
         }
         if (trim($data['last_name']) === '') {
-            $errors[] = 'Le nom est obligatoire.';
+            $errors['last_name'] = 'Le nom est obligatoire.';
         }
         if (trim($data['email']) !== '' && !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-            $errors[] = 'L\'email n\'est pas valide.';
+            $errors['email'] = 'L\'email n\'est pas valide.';
         }
 
         return $errors;
@@ -141,6 +144,7 @@ class CustomerController
         }
 
         Customer::hardDelete($id);
+        setFlash('Client supprime definitivement.');
         Flight::redirect('/');
     }
 }

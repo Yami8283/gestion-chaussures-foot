@@ -1,4 +1,5 @@
 <?php require __DIR__ . '/../header.php'; ?>
+<p><a href="/">Clients</a> &gt; <?= $customer['first_name'] . ' ' . $customer['last_name'] ?></p>
 <h1>Fiche client</h1>
 <p><strong>ID :</strong> <?= $customer['id'] ?></p>
 <p><strong>Nom :</strong> <?= $customer['first_name'] . ' ' . $customer['last_name'] ?></p>

@@ -47,3 +47,20 @@ function requireAnyRole($roles)
         Flight::halt(403, '<h1>403 - Acces refuse</h1><p><a href="/">Retour</a></p>');
     }
 }
+
+    function setFlash($message)
+{
+    startSession();
+    $_SESSION['flash'] = $message;
+}
+
+function getFlash()
+{
+    startSession();
+    if (isset($_SESSION['flash'])) {
+        $message = $_SESSION['flash'];
+        unset($_SESSION['flash']);
+        return $message;
+    }
+    return null;
+}

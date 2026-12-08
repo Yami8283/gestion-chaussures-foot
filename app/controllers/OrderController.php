@@ -81,6 +81,7 @@ class OrderController
         }
 
         $orderId = Order::create($_POST['customer_id'], $user['id'], $lines);
+        setFlash('Commande creee avec succes.');
         Flight::redirect('/orders/' . $orderId);
     }
 
@@ -156,6 +157,7 @@ class OrderController
         }
 
         Order::updateStatus($id, $_POST['status']);
+        setFlash('Statut de la commande modifie.');
         Flight::redirect('/orders/' . $id);
     }
 }

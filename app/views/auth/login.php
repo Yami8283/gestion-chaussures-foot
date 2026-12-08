@@ -1,3 +1,4 @@
+<?php require __DIR__ . '/../header.php'; ?>
 <h1>Connexion</h1>
 
 <?php if ($error !== null): ?>

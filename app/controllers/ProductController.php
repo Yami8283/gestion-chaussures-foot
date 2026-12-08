@@ -57,6 +57,7 @@ class ProductController
         }
 
         Product::create($_POST);
+        setFlash('Produit cree avec succes.');
         Flight::redirect('/products');
     }
 
@@ -85,6 +86,7 @@ class ProductController
         }
 
         Product::update($id, $_POST);
+        setFlash('Produit modifie avec succes.');
         Flight::redirect('/products/' . $id);
     }
 
@@ -102,24 +104,25 @@ class ProductController
     public function delete($id)
     {
         Product::softDelete($id);
+        setFlash('Produit supprime.');
         Flight::redirect('/products');
     }
 
-    private function validate($data)
+        private function validate($data)
     {
         $errors = [];
 
         if (trim($data['name']) === '') {
-            $errors[] = 'Le nom est obligatoire.';
+            $errors['name'] = 'Le nom est obligatoire.';
         }
         if (!isset($data['category_id']) || $data['category_id'] === '') {
-            $errors[] = 'La categorie est obligatoire.';
+            $errors['category_id'] = 'La categorie est obligatoire.';
         }
         if (!is_numeric($data['price']) || $data['price'] < 0) {
-            $errors[] = 'Le prix doit etre un nombre positif.';
+            $errors['price'] = 'Le prix doit etre un nombre positif.';
         }
         if (!is_numeric($data['stock']) || $data['stock'] < 0) {
-            $errors[] = 'Le stock doit etre un nombre positif.';
+            $errors['stock'] = 'Le stock doit etre un nombre positif.';
         }
 
         return $errors;
@@ -148,6 +151,7 @@ class ProductController
         }
 
         Product::hardDelete($id);
+        setFlash('Produit supprime definitivement.');
         Flight::redirect('/products');
     }
 }
