@@ -17,29 +17,14 @@
 <?php if (count($products) === 0): ?>
     <p>Aucun produit ne correspond a la recherche.</p>
 <?php else: ?>
-    <?php
-    function sortLinkProduct($label, $column, $currentSort, $currentDir, $q)
-    {
-        $newDir = ($currentSort === $column && $currentDir === 'asc') ? 'desc' : 'asc';
-        $url = '/products?sort=' . $column . '&dir=' . $newDir;
-        if ($q !== '') {
-            $url .= '&q=' . urlencode($q);
-        }
-        $arrow = '';
-        if ($currentSort === $column) {
-            $arrow = ($currentDir === 'asc') ? ' ▲' : ' ▼';
-        }
-        return '<a href="' . $url . '">' . $label . $arrow . '</a>';
-    }
-    ?>
     <table>
         <tr>
-            <th><?= sortLinkProduct('ID', 'id', $sort, $dir, $q) ?></th>
-            <th><?= sortLinkProduct('Nom', 'name', $sort, $dir, $q) ?></th>
+            <th><?= sortLink('/products', 'ID', 'id', $sort, $dir, ['q' => $q]) ?></th>
+            <th><?= sortLink('/products', 'Nom', 'name', $sort, $dir, ['q' => $q]) ?></th>
             <th>Categorie</th>
             <th>Marque</th>
-            <th><?= sortLinkProduct('Prix', 'price', $sort, $dir, $q) ?></th>
-            <th><?= sortLinkProduct('Stock', 'stock', $sort, $dir, $q) ?></th>
+            <th><?= sortLink('/products', 'Prix', 'price', $sort, $dir, ['q' => $q]) ?></th>
+            <th><?= sortLink('/products', 'Stock', 'stock', $sort, $dir, ['q' => $q]) ?></th>
             <th></th>
         </tr>
         <?php foreach ($products as $p): ?>

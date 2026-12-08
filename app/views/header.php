@@ -16,7 +16,7 @@
 <body>
     <?php $flash = getFlash(); ?>
 <?php if ($flash !== null): ?>
-    <p style="color:green; font-weight:bold;"><?= $flash ?></p>
+    <p style="color:green; font-weight:bold;">✔ <?= $flash ?></p>
 <?php endif; ?>
 <nav>
     <?php if ($u): ?>

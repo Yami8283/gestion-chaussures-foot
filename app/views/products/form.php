@@ -18,14 +18,14 @@ $action = $id ? '/products/' . $id . '/edit' : '/products/new';
             <?php endforeach; ?>
         </select>
         <?php if (isset($errors['category_id'])): ?>
-            <span style="color:red"><?= $errors['category_id'] ?></span>
+            <span style="color:red">✖ <?= $errors['category_id'] ?></span>
         <?php endif; ?>
     </p>
     <p>
         Nom :
         <input type="text" name="name" value="<?= htmlspecialchars($values['name']) ?>">
         <?php if (isset($errors['name'])): ?>
-            <span style="color:red"><?= $errors['name'] ?></span>
+            <span style="color:red">✖ <?= $errors['name'] ?></span>
         <?php endif; ?>
     </p>
     <p>Marque : <input type="text" name="brand" value="<?= htmlspecialchars($values['brand']) ?>"></p>
@@ -34,28 +34,16 @@ $action = $id ? '/products/' . $id . '/edit' : '/products/new';
         Prix :
         <input type="text" name="price" value="<?= htmlspecialchars($values['price']) ?>">
         <?php if (isset($errors['price'])): ?>
-            <span style="color:red"><?= $errors['price'] ?></span>
+            <span style="color:red">✖ <?= $errors['price'] ?></span>
         <?php endif; ?>
     </p>
     <p>
         Stock :
         <input type="text" name="stock" value="<?= htmlspecialchars($values['stock']) ?>">
         <?php if (isset($errors['stock'])): ?>
-            <span style="color:red"><?= $errors['stock'] ?></span>
+            <span style="color:red">✖ <?= $errors['stock'] ?></span>
         <?php endif; ?>
     </p>
     <p><button type="submit">Enregistrer</button> <a href="/products">Annuler</a></p>
 </form>
-
-<script>
-function disableButton(form) {
-    var btn = form.querySelector('button[type="submit"]');
-    if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'Envoi...';
-    }
-    return true;
-}
-</script>
-
 <?php require __DIR__ . '/../footer.php'; ?>

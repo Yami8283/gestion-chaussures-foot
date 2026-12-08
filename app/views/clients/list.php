@@ -17,26 +17,11 @@
 <?php if (count($customers) === 0): ?>
     <p>Aucun client ne correspond a la recherche.</p>
 <?php else: ?>
-    <?php
-    function sortLink($label, $column, $currentSort, $currentDir, $q)
-    {
-        $newDir = ($currentSort === $column && $currentDir === 'asc') ? 'desc' : 'asc';
-        $url = '/?sort=' . $column . '&dir=' . $newDir;
-        if ($q !== '') {
-            $url .= '&q=' . urlencode($q);
-        }
-        $arrow = '';
-        if ($currentSort === $column) {
-            $arrow = ($currentDir === 'asc') ? ' ▲' : ' ▼';
-        }
-        return '<a href="' . $url . '">' . $label . $arrow . '</a>';
-    }
-    ?>
     <table>
         <tr>
-            <th><?= sortLink('ID', 'id', $sort, $dir, $q) ?></th>
-            <th><?= sortLink('Nom', 'last_name', $sort, $dir, $q) ?></th>
-            <th><?= sortLink('Email', 'email', $sort, $dir, $q) ?></th>
+            <th><?= sortLink('/', 'ID', 'id', $sort, $dir, ['q' => $q]) ?></th>
+            <th><?= sortLink('/', 'Nom', 'last_name', $sort, $dir, ['q' => $q]) ?></th>
+            <th><?= sortLink('/', 'Email', 'email', $sort, $dir, ['q' => $q]) ?></th>
             <th>Telephone</th>
             <th></th>
         </tr>

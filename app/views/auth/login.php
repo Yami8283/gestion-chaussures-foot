@@ -2,7 +2,7 @@
 <h1>Connexion</h1>
 
 <?php if ($error !== null): ?>
-    <p style="color:red"><?= $error ?></p>
+    <p style="color:red">✖ <?= $error ?></p>
 <?php endif; ?>
 
 <form method="post" action="/login">

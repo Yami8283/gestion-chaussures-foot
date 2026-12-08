@@ -25,31 +25,13 @@
 <?php if (count($orders) === 0): ?>
     <p>Aucune commande ne correspond aux criteres.</p>
 <?php else: ?>
-    <?php
-    function sortLinkOrder($label, $column, $currentSort, $currentDir, $q, $status)
-    {
-        $newDir = ($currentSort === $column && $currentDir === 'asc') ? 'desc' : 'asc';
-        $url = '/orders?sort=' . $column . '&dir=' . $newDir;
-        if ($q !== '') {
-            $url .= '&q=' . urlencode($q);
-        }
-        if ($status !== '') {
-            $url .= '&status=' . urlencode($status);
-        }
-        $arrow = '';
-        if ($currentSort === $column) {
-            $arrow = ($currentDir === 'asc') ? ' ▲' : ' ▼';
-        }
-        return '<a href="' . $url . '">' . $label . $arrow . '</a>';
-    }
-    ?>
     <table>
         <tr>
-            <th><?= sortLinkOrder('ID', 'id', $sort, $dir, $q, $status) ?></th>
+            <th><?= sortLink('/orders', 'ID', 'id', $sort, $dir, ['q' => $q, 'status' => $status]) ?></th>
             <th>Client</th>
-            <th><?= sortLinkOrder('Statut', 'status', $sort, $dir, $q, $status) ?></th>
-            <th><?= sortLinkOrder('Total', 'total', $sort, $dir, $q, $status) ?></th>
-            <th><?= sortLinkOrder('Date', 'created_at', $sort, $dir, $q, $status) ?></th>
+            <th><?= sortLink('/orders', 'Statut', 'status', $sort, $dir, ['q' => $q, 'status' => $status]) ?></th>
+            <th><?= sortLink('/orders', 'Total', 'total', $sort, $dir, ['q' => $q, 'status' => $status]) ?></th>
+            <th><?= sortLink('/orders', 'Date', 'created_at', $sort, $dir, ['q' => $q, 'status' => $status]) ?></th>
             <th></th>
         </tr>
         <?php foreach ($orders as $o): ?>

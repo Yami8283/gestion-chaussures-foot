@@ -2,6 +2,7 @@
 
 require __DIR__ . '/db.php';
 require __DIR__ . '/auth.php';
+require __DIR__ . '/helpers.php';
 require __DIR__ . '/models/Customer.php';
 require __DIR__ . '/controllers/AuthController.php';
 require __DIR__ . '/controllers/CustomerController.php';
@@ -170,8 +171,9 @@ Flight::route('GET /profile', function () {
 Flight::route('POST /profile/password', function () {
     requireLogin();
     (new ProfileController())->updatePassword();
-
-    Flight::route('GET /clients/@id/hard-delete', function ($id) {
+});
+    
+Flight::route('GET /clients/@id/hard-delete', function ($id) {
     requireLogin();
     requireRole('administrateur');
     (new CustomerController())->hardDeleteForm($id);
@@ -182,4 +184,8 @@ Flight::route('POST /clients/@id/hard-delete', function ($id) {
     requireRole('administrateur');
     (new CustomerController())->hardDelete($id);
 });
+
+Flight::route('POST /profile/info', function () {
+    requireLogin();
+    (new ProfileController())->updateInfo();
 });
