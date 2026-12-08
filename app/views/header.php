@@ -17,6 +17,8 @@
 <nav>
     <?php if ($u): ?>
         <a href="/">Clients</a>
+        <a href="/dashboard">Tableau de bord</a>
+        <a href="/profile">Profil</a>
         <span style="color:#aaa; float:right;">
             <?= $u['name'] ?> (<?= $u['role'] ?>) — <a href="/logout">Deconnexion</a>
         </span>
