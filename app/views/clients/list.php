@@ -1,13 +1,45 @@
 <?php require __DIR__ . '/../header.php'; ?>
 <h1>Liste des clients</h1>
-<p>Connecte : <?= $u['name'] ?> (<?= $u['role'] ?>) — <a href="/logout">Se deconnecter</a></p>
-<p><a href="/clients/new">Ajouter un client</a></p>
+
+<?php startSession(); $u = currentUser(); ?>
+<?php if ($u['role'] === 'gestionnaire' || $u['role'] === 'administrateur'): ?>
+    <p><a href="/clients/new">Ajouter un client</a></p>
+<?php endif; ?>
+
+<form method="get" action="/">
+    <p>
+        Recherche : <input type="text" name="q" value="<?= htmlspecialchars($q) ?>">
+        <button type="submit">Chercher</button>
+        <a href="/">Reinitialiser</a>
+    </p>
+</form>
 
 <?php if (count($customers) === 0): ?>
-    <p>Aucun client pour le moment.</p>
+    <p>Aucun client ne correspond a la recherche.</p>
 <?php else: ?>
-    <table border="1" cellpadding="8">
-        <tr><th>ID</th><th>Nom</th><th>Email</th><th>Telephone</th><th></th></tr>
+    <?php
+    function sortLink($label, $column, $currentSort, $currentDir, $q)
+    {
+        $newDir = ($currentSort === $column && $currentDir === 'asc') ? 'desc' : 'asc';
+        $url = '/?sort=' . $column . '&dir=' . $newDir;
+        if ($q !== '') {
+            $url .= '&q=' . urlencode($q);
+        }
+        $arrow = '';
+        if ($currentSort === $column) {
+            $arrow = ($currentDir === 'asc') ? ' ▲' : ' ▼';
+        }
+        return '<a href="' . $url . '">' . $label . $arrow . '</a>';
+    }
+    ?>
+    <table>
+        <tr>
+            <th><?= sortLink('ID', 'id', $sort, $dir, $q) ?></th>
+            <th><?= sortLink('Nom', 'last_name', $sort, $dir, $q) ?></th>
+            <th><?= sortLink('Email', 'email', $sort, $dir, $q) ?></th>
+            <th>Telephone</th>
+            <th></th>
+        </tr>
         <?php foreach ($customers as $c): ?>
             <tr>
                 <td><?= $c['id'] ?></td>
@@ -18,5 +50,16 @@
             </tr>
         <?php endforeach; ?>
     </table>
+        <p>
+        <?php if ($page > 1): ?>
+            <a href="/?page=<?= $page - 1 ?>&sort=<?= $sort ?>&dir=<?= $dir ?>&q=<?= urlencode($q) ?>">Precedent</a>
+        <?php endif; ?>
+
+        Page <?= $page ?> / <?= $totalPages ?> (<?= $total ?> clients)
+
+        <?php if ($page < $totalPages): ?>
+            <a href="/?page=<?= $page + 1 ?>&sort=<?= $sort ?>&dir=<?= $dir ?>&q=<?= urlencode($q) ?>">Suivant</a>
+        <?php endif; ?>
+    </p>
 <?php endif; ?>
 <?php require __DIR__ . '/../footer.php'; ?>

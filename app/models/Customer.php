@@ -43,4 +43,56 @@ class Customer
         $stmt = $pdo->prepare('DELETE FROM customers WHERE id = ?');
         $stmt->execute([$id]);
     }
+
+            public static function search($q, $sort, $dir, $page, $perPage)
+    {
+        $pdo = getDb();
+
+        $allowedSort = ['id', 'first_name', 'last_name', 'email'];
+        if (!in_array($sort, $allowedSort)) {
+            $sort = 'id';
+        }
+
+        $allowedDir = ['asc', 'desc'];
+        if (!in_array($dir, $allowedDir)) {
+            $dir = 'asc';
+        }
+
+        $offset = ($page - 1) * $perPage;
+
+        $sql = 'SELECT * FROM customers WHERE deleted_at IS NULL';
+        $params = [];
+
+        if ($q !== '') {
+            $sql .= ' AND (first_name LIKE ? OR last_name LIKE ? OR email LIKE ?)';
+            $params[] = '%' . $q . '%';
+            $params[] = '%' . $q . '%';
+            $params[] = '%' . $q . '%';
+        }
+
+        $sql .= ' ORDER BY ' . $sort . ' ' . $dir . ' LIMIT ' . $perPage . ' OFFSET ' . $offset;
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll();
+    }
+
+    public static function countSearch($q)
+    {
+        $pdo = getDb();
+
+        $sql = 'SELECT COUNT(*) FROM customers WHERE deleted_at IS NULL';
+        $params = [];
+
+        if ($q !== '') {
+            $sql .= ' AND (first_name LIKE ? OR last_name LIKE ? OR email LIKE ?)';
+            $params[] = '%' . $q . '%';
+            $params[] = '%' . $q . '%';
+            $params[] = '%' . $q . '%';
+        }
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
+        return (int) $stmt->fetchColumn();
+    }
 }

@@ -79,4 +79,72 @@ class Order
         $stmt->execute([$orderId, $userId]);
         return $stmt->fetch() !== false;
     }
+
+            public static function search($q, $status, $sort, $dir, $page, $perPage)
+    {
+        $pdo = getDb();
+
+        $allowedSort = ['id', 'total', 'status', 'created_at'];
+        if (!in_array($sort, $allowedSort)) {
+            $sort = 'id';
+        }
+
+        $allowedDir = ['asc', 'desc'];
+        if (!in_array($dir, $allowedDir)) {
+            $dir = 'asc';
+        }
+
+        $offset = ($page - 1) * $perPage;
+
+        $sql = 'SELECT orders.*, customers.first_name, customers.last_name
+                FROM orders
+                JOIN customers ON customers.id = orders.customer_id
+                WHERE orders.deleted_at IS NULL';
+        $params = [];
+
+        if ($q !== '') {
+            $sql .= ' AND (customers.first_name LIKE ? OR customers.last_name LIKE ?)';
+            $params[] = '%' . $q . '%';
+            $params[] = '%' . $q . '%';
+        }
+
+        $allowedStatus = ['draft', 'validated', 'delivered', 'cancelled'];
+        if ($status !== '' && in_array($status, $allowedStatus)) {
+            $sql .= ' AND orders.status = ?';
+            $params[] = $status;
+        }
+
+        $sql .= ' ORDER BY orders.' . $sort . ' ' . $dir . ' LIMIT ' . $perPage . ' OFFSET ' . $offset;
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll();
+    }
+
+    public static function countSearch($q, $status)
+    {
+        $pdo = getDb();
+
+        $sql = 'SELECT COUNT(*)
+                FROM orders
+                JOIN customers ON customers.id = orders.customer_id
+                WHERE orders.deleted_at IS NULL';
+        $params = [];
+
+        if ($q !== '') {
+            $sql .= ' AND (customers.first_name LIKE ? OR customers.last_name LIKE ?)';
+            $params[] = '%' . $q . '%';
+            $params[] = '%' . $q . '%';
+        }
+
+        $allowedStatus = ['draft', 'validated', 'delivered', 'cancelled'];
+        if ($status !== '' && in_array($status, $allowedStatus)) {
+            $sql .= ' AND orders.status = ?';
+            $params[] = $status;
+        }
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
+        return (int) $stmt->fetchColumn();
+    }
 }

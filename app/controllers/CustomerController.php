@@ -2,10 +2,31 @@
 
 class CustomerController
 {
-    public function index()
+            public function index()
     {
-        $customers = Customer::all();
-        Flight::render('clients/list', ['customers' => $customers]);
+        $q = isset($_GET['q']) ? trim($_GET['q']) : '';
+        $sort = isset($_GET['sort']) ? $_GET['sort'] : 'id';
+        $dir = isset($_GET['dir']) ? $_GET['dir'] : 'asc';
+        $page = isset($_GET['page']) ? max(1, (int) $_GET['page']) : 1;
+        $perPage = 10;
+
+        $total = Customer::countSearch($q);
+        $totalPages = max(1, (int) ceil($total / $perPage));
+        if ($page > $totalPages) {
+            $page = $totalPages;
+        }
+
+        $customers = Customer::search($q, $sort, $dir, $page, $perPage);
+
+        Flight::render('clients/list', [
+            'customers' => $customers,
+            'q' => $q,
+            'sort' => $sort,
+            'dir' => $dir,
+            'page' => $page,
+            'totalPages' => $totalPages,
+            'total' => $total,
+        ]);
     }
 
     public function show($id)

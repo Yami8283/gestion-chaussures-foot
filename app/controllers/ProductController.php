@@ -2,10 +2,31 @@
 
 class ProductController
 {
-    public function index()
+            public function index()
     {
-        $products = Product::all();
-        Flight::render('products/list', ['products' => $products]);
+        $q = isset($_GET['q']) ? trim($_GET['q']) : '';
+        $sort = isset($_GET['sort']) ? $_GET['sort'] : 'id';
+        $dir = isset($_GET['dir']) ? $_GET['dir'] : 'asc';
+        $page = isset($_GET['page']) ? max(1, (int) $_GET['page']) : 1;
+        $perPage = 10;
+
+        $total = Product::countSearch($q);
+        $totalPages = max(1, (int) ceil($total / $perPage));
+        if ($page > $totalPages) {
+            $page = $totalPages;
+        }
+
+        $products = Product::search($q, $sort, $dir, $page, $perPage);
+
+        Flight::render('products/list', [
+            'products' => $products,
+            'q' => $q,
+            'sort' => $sort,
+            'dir' => $dir,
+            'page' => $page,
+            'totalPages' => $totalPages,
+            'total' => $total,
+        ]);
     }
 
     public function show($id)
