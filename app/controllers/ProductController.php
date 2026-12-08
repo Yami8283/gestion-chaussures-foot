@@ -103,4 +103,30 @@ class ProductController
 
         return $errors;
     }
+
+    public function hardDeleteForm($id)
+    {
+        $product = Product::find($id);
+
+        if (!$product) {
+            Flight::halt(404, '<h1>404 - Produit introuvable</h1><p><a href="/products">Retour a la liste</a></p>');
+        }
+
+        Flight::render('products/hard_delete', ['product' => $product]);
+    }
+
+    public function hardDelete($id)
+    {
+        $pdo = getDb();
+        $stmt = $pdo->prepare('SELECT COUNT(*) FROM order_lines WHERE product_id = ?');
+        $stmt->execute([$id]);
+        $lineCount = $stmt->fetchColumn();
+
+        if ($lineCount > 0) {
+            Flight::halt(409, '<h1>409 - Suppression impossible</h1><p>Ce produit est utilise dans des commandes.</p><p><a href="/products/' . $id . '">Retour</a></p>');
+        }
+
+        Product::hardDelete($id);
+        Flight::redirect('/products');
+    }
 }

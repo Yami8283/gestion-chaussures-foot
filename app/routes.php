@@ -34,6 +34,18 @@ Flight::route('POST /clients/new', function () {
     (new CustomerController())->create();
 });
 
+Flight::route('GET /clients/@id/hard-delete', function ($id) {
+    requireLogin();
+    requireRole('administrateur');
+    (new CustomerController())->hardDeleteForm($id);
+});
+
+Flight::route('POST /clients/@id/hard-delete', function ($id) {
+    requireLogin();
+    requireRole('administrateur');
+    (new CustomerController())->hardDelete($id);
+});
+
 Flight::route('GET /clients/@id', function ($id) {
     requireLogin();
     (new CustomerController())->show($id);
@@ -130,6 +142,17 @@ Flight::route('POST /orders/new', function () {
     (new OrderController())->create();
 });
 
+Flight::route('GET /orders/@id/status', function ($id) {
+    requireLogin();
+    (new OrderController())->statusForm($id);
+});
+
+Flight::route('POST /orders/@id/status', function ($id) {
+    requireLogin();
+    (new OrderController())->updateStatus($id);
+});
+
+
 Flight::route('GET /orders/@id', function ($id) {
     requireLogin();
     (new OrderController())->show($id);
@@ -147,4 +170,16 @@ Flight::route('GET /profile', function () {
 Flight::route('POST /profile/password', function () {
     requireLogin();
     (new ProfileController())->updatePassword();
+
+    Flight::route('GET /clients/@id/hard-delete', function ($id) {
+    requireLogin();
+    requireRole('administrateur');
+    (new CustomerController())->hardDeleteForm($id);
+});
+
+Flight::route('POST /clients/@id/hard-delete', function ($id) {
+    requireLogin();
+    requireRole('administrateur');
+    (new CustomerController())->hardDelete($id);
+});
 });

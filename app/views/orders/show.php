@@ -19,6 +19,6 @@
         </tr>
     <?php endforeach; ?>
 </table>
-
+<p><a href="/orders/<?= $order['id'] ?>/status">Changer le statut</a></p>
 <p><a href="/orders">Retour a la liste</a></p>
 <?php require __DIR__ . '/../footer.php'; ?>

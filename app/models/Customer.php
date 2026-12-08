@@ -36,4 +36,11 @@ class Customer
         $stmt = $pdo->prepare('UPDATE customers SET deleted_at = datetime(\'now\') WHERE id = ?');
         $stmt->execute([$id]);
     }
+
+        public static function hardDelete($id)
+    {
+        $pdo = getDb();
+        $stmt = $pdo->prepare('DELETE FROM customers WHERE id = ?');
+        $stmt->execute([$id]);
+    }
 }

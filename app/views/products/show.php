@@ -14,6 +14,10 @@
     <p><a href="/products/<?= $product['id'] ?>/edit">Modifier</a></p>
     <p><a href="/products/<?= $product['id'] ?>/delete">Supprimer</a></p>
 <?php endif; ?>
+<?php if ($u['role'] === 'administrateur'): ?>
+    <p><a href="/products/<?= $product['id'] ?>/hard-delete">Suppression definitive</a></p>
+<?php endif; ?>
+
 
 <p><a href="/products">Retour a la liste</a></p>
 <?php require __DIR__ . '/../footer.php'; ?>

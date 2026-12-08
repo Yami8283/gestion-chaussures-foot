@@ -43,4 +43,11 @@ class Product
         $stmt = $pdo->prepare('UPDATE products SET deleted_at = datetime(\'now\') WHERE id = ?');
         $stmt->execute([$id]);
     }
+
+        public static function hardDelete($id)
+    {
+        $pdo = getDb();
+        $stmt = $pdo->prepare('DELETE FROM products WHERE id = ?');
+        $stmt->execute([$id]);
+    }
 }

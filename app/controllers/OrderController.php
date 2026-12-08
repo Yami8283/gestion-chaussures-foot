@@ -87,4 +87,52 @@ class OrderController
 
         return $errors;
     }
+
+        public function statusForm($id)
+    {
+        $order = Order::find($id);
+
+        if (!$order) {
+            Flight::halt(404, '<h1>404 - Commande introuvable</h1><p><a href="/orders">Retour a la liste</a></p>');
+        }
+
+        $user = currentUser();
+        $isOwner = Order::belongsToUser($id, $user['id']);
+        $isManager = ($user['role'] === 'gestionnaire' || $user['role'] === 'administrateur');
+
+        if (!$isOwner && !$isManager) {
+            Flight::halt(403, '<h1>403 - Acces refuse</h1><p><a href="/orders">Retour</a></p>');
+        }
+
+        Flight::render('orders/status', ['order' => $order, 'isManager' => $isManager]);
+    }
+
+    public function updateStatus($id)
+    {
+        $order = Order::find($id);
+
+        if (!$order) {
+            Flight::halt(404, '<h1>404 - Commande introuvable</h1><p><a href="/orders">Retour a la liste</a></p>');
+        }
+
+        $user = currentUser();
+        $isOwner = Order::belongsToUser($id, $user['id']);
+        $isManager = ($user['role'] === 'gestionnaire' || $user['role'] === 'administrateur');
+
+        if (!$isOwner && !$isManager) {
+            Flight::halt(403, '<h1>403 - Acces refuse</h1><p><a href="/orders">Retour</a></p>');
+        }
+
+        $allowed = ['draft', 'validated', 'delivered', 'cancelled'];
+        if (!in_array($_POST['status'], $allowed)) {
+            Flight::halt(400, '<h1>400 - Statut invalide</h1><p><a href="/orders">Retour</a></p>');
+        }
+
+        if ($_POST['status'] === 'cancelled' && !$isManager) {
+            Flight::halt(403, '<h1>403 - Seul un gestionnaire peut annuler une commande</h1><p><a href="/orders">Retour</a></p>');
+        }
+
+        Order::updateStatus($id, $_POST['status']);
+        Flight::redirect('/orders/' . $id);
+    }
 }

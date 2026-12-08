@@ -71,4 +71,12 @@ class Order
         $stmt = $pdo->prepare('UPDATE orders SET deleted_at = datetime(\'now\') WHERE id = ?');
         $stmt->execute([$id]);
     }
+
+        public static function belongsToUser($orderId, $userId)
+    {
+        $pdo = getDb();
+        $stmt = $pdo->prepare('SELECT id FROM orders WHERE id = ? AND user_id = ? AND deleted_at IS NULL');
+        $stmt->execute([$orderId, $userId]);
+        return $stmt->fetch() !== false;
+    }
 }

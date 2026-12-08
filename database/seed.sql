@@ -19,8 +19,8 @@ INSERT INTO customers (first_name, last_name, email, phone, address) VALUES
 ('Marie', 'Rasoa', 'marie.rasoa@mail.local', '0340000002', 'Antananarivo');
 
 INSERT INTO orders (customer_id, user_id, status, total) VALUES
-(1, 1, 'payee', 189.90),
-(2, 1, 'en_attente', 219.90);
+(1, 1, 'validated', 189.90),
+(2, 1, 'draft', 219.90);
 
 INSERT INTO order_lines (order_id, product_id, quantity, unit_price) VALUES
 (1, 1, 1, 189.90),

@@ -96,4 +96,30 @@ class CustomerController
 
         return $errors;
     }
+
+        public function hardDeleteForm($id)
+    {
+        $customer = Customer::find($id);
+
+        if (!$customer) {
+            Flight::halt(404, '<h1>404 - Client introuvable</h1><p><a href="/">Retour a la liste</a></p>');
+        }
+
+        Flight::render('clients/hard_delete', ['customer' => $customer]);
+    }
+
+    public function hardDelete($id)
+    {
+        $pdo = getDb();
+        $stmt = $pdo->prepare('SELECT COUNT(*) FROM orders WHERE customer_id = ?');
+        $stmt->execute([$id]);
+        $orderCount = $stmt->fetchColumn();
+
+        if ($orderCount > 0) {
+            Flight::halt(409, '<h1>409 - Suppression impossible</h1><p>Ce client a des commandes liees. Supprimez ou reassignez-les d\'abord.</p><p><a href="/clients/' . $id . '">Retour</a></p>');
+        }
+
+        Customer::hardDelete($id);
+        Flight::redirect('/');
+    }
 }
