@@ -7,6 +7,9 @@ require __DIR__ . '/controllers/AuthController.php';
 require __DIR__ . '/controllers/CustomerController.php';
 require __DIR__ . '/controllers/DashboardController.php';
 require __DIR__ . '/controllers/ProfileController.php';
+require __DIR__ . '/models/Category.php';
+require __DIR__ . '/models/Product.php';
+require __DIR__ . '/controllers/ProductController.php';
 
 
 Flight::route('GET /login', [AuthController::class, 'loginForm']);
@@ -63,6 +66,52 @@ Flight::route('POST /clients/@id/delete', function ($id) {
 Flight::route('GET /dashboard', function () {
     requireLogin();
     (new DashboardController())->index();
+});
+
+Flight::route('GET /products', function () {
+    requireLogin();
+    (new ProductController())->index();
+});
+
+Flight::route('GET /products/new', function () {
+    requireLogin();
+    requireAnyRole(['gestionnaire', 'administrateur']);
+    (new ProductController())->createForm();
+});
+
+Flight::route('POST /products/new', function () {
+    requireLogin();
+    requireAnyRole(['gestionnaire', 'administrateur']);
+    (new ProductController())->create();
+});
+
+Flight::route('GET /products/@id', function ($id) {
+    requireLogin();
+    (new ProductController())->show($id);
+});
+
+Flight::route('GET /products/@id/edit', function ($id) {
+    requireLogin();
+    requireAnyRole(['gestionnaire', 'administrateur']);
+    (new ProductController())->editForm($id);
+});
+
+Flight::route('POST /products/@id/edit', function ($id) {
+    requireLogin();
+    requireAnyRole(['gestionnaire', 'administrateur']);
+    (new ProductController())->edit($id);
+});
+
+Flight::route('GET /products/@id/delete', function ($id) {
+    requireLogin();
+    requireAnyRole(['gestionnaire', 'administrateur']);
+    (new ProductController())->deleteForm($id);
+});
+
+Flight::route('POST /products/@id/delete', function ($id) {
+    requireLogin();
+    requireAnyRole(['gestionnaire', 'administrateur']);
+    (new ProductController())->delete($id);
 });
 
 Flight::map('notFound', function () {

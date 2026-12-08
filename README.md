@@ -20,10 +20,14 @@ et les commandes. Application interne : ce n'est pas un site e-commerce.
 ## Installation
 
 1. Cloner le dépôt
-2. Copier `.env.example` vers `.env`
-3. Installer les dépendances : `composer install`
-4. Créer la base : `php init_db.php`
-5. Lancer : `php -S localhost:8000 -t public`
+2. Installer les dépendances : `composer install`
+3. Créer la base : `php init_db.php`
+4. Lancer : `php -S localhost:8000 -t public`
+
+## Vérification
+
+Ouvrir `http://localhost:8000`, se connecter avec
+`admin@gsf.local` / `admin123`, et vérifier que la liste des clients s'affiche.
 
 ## Comptes de démonstration
 
