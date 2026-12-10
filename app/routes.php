@@ -17,6 +17,8 @@ require __DIR__ . '/models/AuditLog.php';
 require __DIR__ . '/controllers/AdminLogController.php';
 require __DIR__ . '/models/PasswordReset.php';
 require __DIR__ . '/controllers/PasswordResetController.php';
+require __DIR__ . '/models/EmailVerification.php';
+require __DIR__ . '/controllers/EmailVerificationController.php';
 
 Flight::route('GET /login', [AuthController::class, 'loginForm']);
 Flight::route('POST /login', [AuthController::class, 'login']);
@@ -216,3 +218,7 @@ Flight::route('POST /profile/info', function () {
     requireLogin();
     (new ProfileController())->updateInfo();
 });
+
+Flight::route('GET /verify-email/@token', [EmailVerificationController::class, 'verify']);
+Flight::route('GET /resend-verification', [EmailVerificationController::class, 'resendForm']);
+Flight::route('POST /resend-verification', [EmailVerificationController::class, 'resend']);

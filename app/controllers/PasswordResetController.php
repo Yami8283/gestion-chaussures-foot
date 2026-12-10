@@ -18,14 +18,20 @@ class PasswordResetController
 
         $message = 'Si un compte existe avec cet email, un lien de reinitialisation a ete envoye.';
 
-        if ($user) {
-            $token = PasswordReset::createForUser($user['id']);
-            $link = 'http://localhost:8000/reset-password/' . $token;
+                if ($user) {
+            $recent = PasswordReset::countRecentRequests($user['id']);
 
-            $logLine = date('Y-m-d H:i:s') . ' | ' . $email . ' | ' . $link . PHP_EOL;
-            file_put_contents(__DIR__ . '/../../data/mails.log', $logLine, FILE_APPEND);
+            if ($recent < 3) {
+                $token = PasswordReset::createForUser($user['id']);
+                $link = 'http://localhost:8000/reset-password/' . $token;
 
-            AuditLog::log('password_reset_requested', 'user', $user['id']);
+                $logLine = date('Y-m-d H:i:s') . ' | ' . $email . ' | ' . $link . PHP_EOL;
+                file_put_contents(__DIR__ . '/../../data/mails.log', $logLine, FILE_APPEND);
+
+                AuditLog::log('password_reset_requested', 'user', $user['id']);
+            } else {
+                AuditLog::log('password_reset_rate_limited', 'user', $user['id']);
+            }
         }
 
         Flight::render('auth/forgot', ['message' => $message, 'email' => $email]);

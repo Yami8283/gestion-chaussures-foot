@@ -50,6 +50,11 @@ class OrderController
 
     public function createForm()
     {
+        $user = currentUser();
+if ($user['email_verified_at'] === null) {
+    Flight::render('error', ['code' => 403, 'title' => 'Email non verifie', 'message' => 'Vous devez verifier votre adresse email avant de creer une commande.', 'backUrl' => '/']);
+    return;
+}
         $customers = Customer::all();
         $products = Product::all();
         Flight::render('orders/form', ['customers' => $customers, 'products' => $products, 'errors' => [], 'data' => null]);
@@ -67,6 +72,10 @@ class OrderController
         }
 
         $user = currentUser();
+if ($user['email_verified_at'] === null) {
+    Flight::render('error', ['code' => 403, 'title' => 'Email non verifie', 'message' => 'Vous devez verifier votre adresse email avant de creer une commande.', 'backUrl' => '/']);
+    return;
+}
 
         $lines = [];
         foreach ($_POST['product_id'] as $index => $productId) {

@@ -18,6 +18,9 @@
         <?php if ($u['role'] === 'administrateur'): ?>
             <a href="/admin/journal">Journal</a>
             <?php endif; ?>
+            <?php if ($u && $u['email_verified_at'] === null): ?>
+    <p class="error">✖ Votre adresse email n'est pas verifiee. <a href="/resend-verification">Renvoyer le lien</a></p>
+<?php endif; ?>
         <span class="nav-right">
             <?= $u['name'] ?> (<?= $u['role'] ?>) — <a href="/logout">Deconnexion</a>
         </span>

@@ -13,3 +13,4 @@
 
 <p><a href="/register">Creer un compte</a></p>
 <p><a href="/forgot-password">Mot de passe oublie ?</a></p>
+<p><a href="/resend-verification">Renvoyer le lien de verification</a></p>

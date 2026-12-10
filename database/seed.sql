@@ -1,7 +1,7 @@
-INSERT INTO users (name, email, password_hash, role) VALUES
-('Admin', 'admin@gsf.local', '$2y$12$prD2E.wZROUK6FDdwVTGlOC4HsVuH.Ip3jlG190pjQS.7dk.Gk89m', 'administrateur'),
-('Gestion', 'gestion@gsf.local', '$2y$12$4dsx5TFseTgwUeGsGfXSB.gG4biBN3Lub5iJx8HQoEDtGHnXu8QvK', 'gestionnaire'),
-('Employe', 'employe@gsf.local', '$2y$12$m4ORY8sGPIxeE4vfRqNhAuGy/mvKN5fQ8R/k.HlCpnZNXax12sUWm', 'utilisateur');
+INSERT INTO users (name, email, password_hash, role, email_verified_at) VALUES
+('Admin', 'admin@gsf.local', '$2y$12$prD2E.wZROUK6FDdwVTGlOC4HsVuH.Ip3jlG190pjQS.7dk.Gk89m', 'administrateur', datetime('now')),
+('Gestion', 'gestion@gsf.local', '$2y$12$4dsx5TFseTgwUeGsGfXSB.gG4biBN3Lub5iJx8HQoEDtGHnXu8QvK', 'gestionnaire', datetime('now')),
+('Employe', 'employe@gsf.local', '$2y$12$m4ORY8sGPIxeE4vfRqNhAuGy/mvKN5fQ8R/k.HlCpnZNXax12sUWm', 'utilisateur', datetime('now'));
 
 INSERT INTO categories (name) VALUES
 ('Crampons'),

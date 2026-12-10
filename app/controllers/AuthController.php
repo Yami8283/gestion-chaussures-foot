@@ -52,7 +52,7 @@ class AuthController
             return;
         }
 
-        $pdo = getDb();
+                $pdo = getDb();
         $stmt = $pdo->prepare('INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)');
         $stmt->execute([
             $_POST['name'],
@@ -60,34 +60,36 @@ class AuthController
             password_hash($_POST['password'], PASSWORD_DEFAULT),
             'utilisateur'
         ]);
-        setFlash('Compte cree. Vous pouvez vous connecter.');
+
+        $userId = $pdo->lastInsertId();
+
+        $token = EmailVerification::createForUser($userId);
+        $link = 'http://localhost:8000/verify-email/' . $token;
+
+        $logLine = date('Y-m-d H:i:s') . ' | ' . $_POST['email'] . ' | VERIFICATION : ' . $link . PHP_EOL;
+        file_put_contents(__DIR__ . '/../../data/mails.log', $logLine, FILE_APPEND);
+
+        setFlash('Compte cree. Un lien de verification a ete envoye.');
         Flight::redirect('/login');
     }
 
         private function validateRegister($data)
-    {
-        $errors = [];
+{
+    $errors = [];
 
-        if (trim($data['name']) === '') {
-            $errors['name'] = 'Le nom est obligatoire.';
-        }
-        if (trim($data['email']) === '' || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-            $errors['email'] = 'L\'email n\'est pas valide.';
-        }
-        if (strlen($data['password']) < 6) {
-            $errors['password'] = 'Le mot de passe doit faire au moins 6 caracteres.';
-        }
-        if ($data['password'] !== $data['password_confirm']) {
-            $errors['password_confirm'] = 'Les deux mots de passe ne correspondent pas.';
-        }
-
-        $pdo = getDb();
-        $stmt = $pdo->prepare('SELECT id FROM users WHERE email = ?');
-        $stmt->execute([$data['email']]);
-        if ($stmt->fetch()) {
-            $errors['email'] = 'Cet email est deja utilise.';
-        }
-
-        return $errors;
+    if (trim($data['name']) === '') {
+        $errors['name'] = 'Le nom est obligatoire.';
     }
+    if (trim($data['email']) === '' || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = 'L\'email n\'est pas valide.';
+    }
+    if (strlen($data['password']) < 6) {
+        $errors['password'] = 'Le mot de passe doit faire au moins 6 caracteres.';
+    }
+    if ($data['password'] !== $data['password_confirm']) {
+        $errors['password_confirm'] = 'Les deux mots de passe ne correspondent pas.';
+    }
+
+    return $errors;
+}
 }

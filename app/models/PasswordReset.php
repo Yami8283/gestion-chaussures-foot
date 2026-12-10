@@ -39,4 +39,12 @@ class PasswordReset
         $stmt = $pdo->prepare('UPDATE password_resets SET used_at = datetime(\'now\') WHERE id = ?');
         $stmt->execute([$id]);
     }
+
+        public static function countRecentRequests($userId)
+    {
+        $pdo = getDb();
+        $stmt = $pdo->prepare('SELECT COUNT(*) FROM password_resets WHERE user_id = ? AND created_at > datetime(\'now\', \'-1 hour\')');
+        $stmt->execute([$userId]);
+        return (int) $stmt->fetchColumn();
+    }
 }
