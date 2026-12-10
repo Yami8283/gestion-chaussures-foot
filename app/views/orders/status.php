@@ -1,5 +1,5 @@
 <?php require __DIR__ . '/../header.php'; ?>
-<p class="breadcrumb"><a href="/">Clients</a> &gt; Jean Rakoto</p>
+<p class="breadcrumb"><a href="/orders">Commandes</a> &gt; <a href="/orders/<?= $order['id'] ?>">Commande #<?= $order['id'] ?></a> &gt; Changer le statut</p>
 <h1>Changer le statut de la commande #<?= $order['id'] ?></h1>
 
 <p>Statut actuel : <strong><?= $order['status'] ?></strong></p>
@@ -15,7 +15,7 @@
             <?php endif; ?>
         </select>
     </p>
-    <p><button type="submit">Changer</button> <a href="/orders/<?= $order['id'] ?>">Annuler</a></p>
+    <p><button type="submit">Changer</button> <a href="/orders/<?= $order['id'] ?>" class="btn btn-danger">Annuler</a></p>
 </form>
 
 <?php require __DIR__ . '/../footer.php'; ?>

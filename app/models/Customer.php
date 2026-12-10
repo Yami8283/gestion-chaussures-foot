@@ -63,11 +63,9 @@ class Customer
         $sql = 'SELECT * FROM customers WHERE deleted_at IS NULL';
         $params = [];
 
-        if ($q !== '') {
-            $sql .= ' AND (first_name LIKE ? OR last_name LIKE ? OR email LIKE ?)';
-            $params[] = '%' . $q . '%';
-            $params[] = '%' . $q . '%';
-            $params[] = '%' . $q . '%';
+                if ($q !== '') {
+            $sql .= ' AND LOWER(first_name || \' \' || last_name) LIKE ?';
+$params[] = '%' . strtolower($q) . '%';
         }
 
         $sql .= ' ORDER BY ' . $sort . ' ' . $dir . ' LIMIT ' . $perPage . ' OFFSET ' . $offset;
@@ -84,11 +82,9 @@ class Customer
         $sql = 'SELECT COUNT(*) FROM customers WHERE deleted_at IS NULL';
         $params = [];
 
-        if ($q !== '') {
-            $sql .= ' AND (first_name LIKE ? OR last_name LIKE ? OR email LIKE ?)';
-            $params[] = '%' . $q . '%';
-            $params[] = '%' . $q . '%';
-            $params[] = '%' . $q . '%';
+                if ($q !== '') {
+            $sql .= ' AND LOWER(first_name || \' \' || last_name) LIKE ?';
+$params[] = '%' . strtolower($q) . '%';
         }
 
         $stmt = $pdo->prepare($sql);

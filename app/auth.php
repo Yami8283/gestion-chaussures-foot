@@ -36,7 +36,8 @@ function requireRole($role)
 {
     $user = currentUser();
     if ($user === null || $user['role'] !== $role) {
-        Flight::halt(403, '<h1>403 - Acces refuse</h1><p><a href="/">Retour</a></p>');
+        Flight::render('error', ['code' => 403, 'title' => 'Acces refuse', 'message' => 'Vous n\'avez pas les droits pour cette action.', 'backUrl' => '/']);
+        exit;
     }
 }
 
@@ -44,11 +45,12 @@ function requireAnyRole($roles)
 {
     $user = currentUser();
     if ($user === null || !in_array($user['role'], $roles)) {
-        Flight::halt(403, '<h1>403 - Acces refuse</h1><p><a href="/">Retour</a></p>');
+        Flight::render('error', ['code' => 403, 'title' => 'Acces refuse', 'message' => 'Vous n\'avez pas les droits pour cette action.', 'backUrl' => '/']);
+        exit;
     }
 }
 
-    function setFlash($message)
+function setFlash($message)
 {
     startSession();
     $_SESSION['flash'] = $message;

@@ -80,7 +80,7 @@ class Order
         return $stmt->fetch() !== false;
     }
 
-            public static function search($q, $status, $sort, $dir, $page, $perPage)
+               public static function search($q, $status, $dateFrom, $dateTo, $sort, $dir, $page, $perPage)
     {
         $pdo = getDb();
 
@@ -103,15 +103,24 @@ class Order
         $params = [];
 
         if ($q !== '') {
-            $sql .= ' AND (customers.first_name LIKE ? OR customers.last_name LIKE ?)';
-            $params[] = '%' . $q . '%';
-            $params[] = '%' . $q . '%';
+            $sql .= ' AND LOWER(customers.first_name || \' \' || customers.last_name) LIKE ?';
+$params[] = '%' . strtolower($q) . '%';
         }
 
         $allowedStatus = ['draft', 'validated', 'delivered', 'cancelled'];
         if ($status !== '' && in_array($status, $allowedStatus)) {
             $sql .= ' AND orders.status = ?';
             $params[] = $status;
+        }
+
+        if ($dateFrom !== '') {
+            $sql .= ' AND orders.created_at >= ?';
+            $params[] = $dateFrom . ' 00:00:00';
+        }
+
+        if ($dateTo !== '') {
+            $sql .= ' AND orders.created_at <= ?';
+            $params[] = $dateTo . ' 23:59:59';
         }
 
         $sql .= ' ORDER BY orders.' . $sort . ' ' . $dir . ' LIMIT ' . $perPage . ' OFFSET ' . $offset;
@@ -121,7 +130,7 @@ class Order
         return $stmt->fetchAll();
     }
 
-    public static function countSearch($q, $status)
+    public static function countSearch($q, $status, $dateFrom, $dateTo)
     {
         $pdo = getDb();
 
@@ -131,16 +140,25 @@ class Order
                 WHERE orders.deleted_at IS NULL';
         $params = [];
 
-        if ($q !== '') {
-            $sql .= ' AND (customers.first_name LIKE ? OR customers.last_name LIKE ?)';
-            $params[] = '%' . $q . '%';
-            $params[] = '%' . $q . '%';
+                if ($q !== '') {
+            $sql .= ' AND LOWER(customers.first_name || \' \' || customers.last_name) LIKE ?';
+$params[] = '%' . strtolower($q) . '%';
         }
 
         $allowedStatus = ['draft', 'validated', 'delivered', 'cancelled'];
         if ($status !== '' && in_array($status, $allowedStatus)) {
             $sql .= ' AND orders.status = ?';
             $params[] = $status;
+        }
+
+        if ($dateFrom !== '') {
+            $sql .= ' AND orders.created_at >= ?';
+            $params[] = $dateFrom . ' 00:00:00';
+        }
+
+        if ($dateTo !== '') {
+            $sql .= ' AND orders.created_at <= ?';
+            $params[] = $dateTo . ' 23:59:59';
         }
 
         $stmt = $pdo->prepare($sql);

@@ -22,7 +22,7 @@
             <span style="color:red">✖ <?= $errors['email'] ?></span>
         <?php endif; ?>
     </p>
-    <p>Role : <?= $user['role'] ?> (non modifiable)</p>
+    <p>Role : <?= $user['role'] ?></p>
     <p><button type="submit">Enregistrer</button></p>
 </form>
 

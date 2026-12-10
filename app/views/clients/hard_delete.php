@@ -1,11 +1,10 @@
 <?php require __DIR__ . '/../header.php'; ?>
 <h1>Suppression definitive</h1>
-<p>Attention : cette action est irreversible.</p>
-<p class="breadcrumb"><a href="/">Clients</a> &gt; Jean Rakoto</p>
+<p class="breadcrumb"><a href="/">Clients</a> &gt; <a href="/clients/<?= $customer['id'] ?>"><?= $customer['first_name'] . ' ' . $customer['last_name'] ?></a> &gt; Suppression definitive</p>
 
 <form method="post" action="/clients/<?= $customer['id'] ?>/hard-delete">
+   <p>Attention : cette action est irreversible.</p>
    <button type="submit" class="btn">Oui supprimer definitivement</button>
-</form>
 
-<p><a href="/clients/<?= $customer['id'] ?>">Annuler</a></p>
+<a href="/clients/<?= $customer['id'] ?>" class ="btn btn-danger">Annuler</a></form>
 <?php require __DIR__ . '/../footer.php'; ?>

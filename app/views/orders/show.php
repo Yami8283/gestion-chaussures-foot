@@ -1,5 +1,5 @@
 <?php require __DIR__ . '/../header.php'; ?>
-<p class="breadcrumb"><a href="/">Clients</a> &gt; Jean Rakoto</p>
+<p class="breadcrumb"><a href="/orders">Commandes</a> &gt; Commande #<?= $order['id'] ?></p>
 <h1>Commande #<?= $order['id'] ?></h1>
 
 <p><strong>Client :</strong> <?= $order['first_name'] . ' ' . $order['last_name'] ?></p>
@@ -8,7 +8,7 @@
 <p><strong>Date :</strong> <?= $order['created_at'] ?></p>
 
 <h2>Lignes</h2>
-
+<div class="table-wrapper">
 <table>
     <tr><th>Produit</th><th>Quantite</th><th>Prix unitaire</th><th>Sous-total</th></tr>
     <?php foreach ($lines as $l): ?>
@@ -20,6 +20,7 @@
         </tr>
     <?php endforeach; ?>
 </table>
-<p><a href="/orders/<?= $order['id'] ?>/status">Changer le statut</a></p>
-<p><a href="/orders">Retour a la liste</a></p>
+    </div>
+<p class="mt-lg"><a href="/orders/<?= $order['id'] ?>/status" class="btn">Changer le statut</a></p>
+<p class="mt-lg"><a href="/orders" class="btn btn-secondary">Retour a la liste</a></p>
 <?php require __DIR__ . '/../footer.php'; ?>

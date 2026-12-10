@@ -13,6 +13,8 @@ require __DIR__ . '/models/Product.php';
 require __DIR__ . '/controllers/ProductController.php';
 require __DIR__ . '/models/Order.php';
 require __DIR__ . '/controllers/OrderController.php';
+require __DIR__ . '/models/AuditLog.php';
+require __DIR__ . '/controllers/AdminLogController.php';
 
 Flight::route('GET /login', [AuthController::class, 'loginForm']);
 Flight::route('POST /login', [AuthController::class, 'login']);
@@ -128,6 +130,18 @@ Flight::route('POST /products/@id/delete', function ($id) {
     (new ProductController())->delete($id);
 });
 
+Flight::route('GET /products/@id/hard-delete', function ($id) {
+    requireLogin();
+    requireRole('administrateur');
+    (new ProductController())->hardDeleteForm($id);
+});
+
+Flight::route('POST /products/@id/hard-delete', function ($id) {
+    requireLogin();
+    requireRole('administrateur');
+    (new ProductController())->hardDelete($id);
+});
+
 Flight::route('GET /orders', function () {
     requireLogin();
     (new OrderController())->index();
@@ -157,6 +171,12 @@ Flight::route('POST /orders/@id/status', function ($id) {
 Flight::route('GET /orders/@id', function ($id) {
     requireLogin();
     (new OrderController())->show($id);
+});
+
+Flight::route('GET /admin/journal', function () {
+    requireLogin();
+    requireRole('administrateur');
+    (new AdminLogController())->index();
 });
 
 Flight::map('notFound', function () {

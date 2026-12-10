@@ -2,7 +2,7 @@
 
 class ProductController
 {
-            public function index()
+    public function index()
     {
         $q = isset($_GET['q']) ? trim($_GET['q']) : '';
         $sort = isset($_GET['sort']) ? $_GET['sort'] : 'id';
@@ -34,7 +34,8 @@ class ProductController
         $product = Product::find($id);
 
         if (!$product) {
-            Flight::halt(404, '<h1>404 - Produit introuvable</h1><p><a href="/products">Retour a la liste</a></p>');
+            Flight::render('error', ['code' => 404, 'title' => 'Produit introuvable', 'message' => 'Ce produit n\'existe pas ou a ete supprime.', 'backUrl' => '/products']);
+            exit;
         }
 
         Flight::render('products/show', ['product' => $product]);
@@ -66,7 +67,8 @@ class ProductController
         $product = Product::find($id);
 
         if (!$product) {
-            Flight::halt(404, '<h1>404 - Produit introuvable</h1><p><a href="/products">Retour a la liste</a></p>');
+            Flight::render('error', ['code' => 404, 'title' => 'Produit introuvable', 'message' => 'Ce produit n\'existe pas ou a ete supprime.', 'backUrl' => '/products']);
+            exit;
         }
 
         $categories = Category::all();
@@ -95,7 +97,8 @@ class ProductController
         $product = Product::find($id);
 
         if (!$product) {
-            Flight::halt(404, '<h1>404 - Produit introuvable</h1><p><a href="/products">Retour a la liste</a></p>');
+            Flight::render('error', ['code' => 404, 'title' => 'Produit introuvable', 'message' => 'Ce produit n\'existe pas ou a ete supprime.', 'backUrl' => '/products']);
+            exit;
         }
 
         Flight::render('products/delete', ['product' => $product]);
@@ -105,10 +108,11 @@ class ProductController
     {
         Product::softDelete($id);
         setFlash('Produit supprime.');
+        AuditLog::log('product_soft_delete', 'product', $id);
         Flight::redirect('/products');
     }
 
-        private function validate($data)
+    private function validate($data)
     {
         $errors = [];
 
@@ -133,10 +137,11 @@ class ProductController
         $product = Product::find($id);
 
         if (!$product) {
-            Flight::halt(404, '<h1>404 - Produit introuvable</h1><p><a href="/products">Retour a la liste</a></p>');
+            Flight::render('error', ['code' => 404, 'title' => 'Produit introuvable', 'message' => 'Ce produit n\'existe pas ou a ete supprime.', 'backUrl' => '/products']);
+            exit;
         }
 
-        Flight::render('products/hard_delete', ['product' => $product]);
+        Flight::render('products/hard-delete', ['product' => $product]);
     }
 
     public function hardDelete($id)
@@ -147,11 +152,13 @@ class ProductController
         $lineCount = $stmt->fetchColumn();
 
         if ($lineCount > 0) {
-            Flight::halt(409, '<h1>409 - Suppression impossible</h1><p>Ce produit est utilise dans des commandes.</p><p><a href="/products/' . $id . '">Retour</a></p>');
+            Flight::render('error', ['code' => 409, 'title' => 'Suppression impossible', 'message' => 'Ce produit est utilise dans des commandes.', 'backUrl' => '/products/' . $id]);
+            exit;
         }
 
         Product::hardDelete($id);
         setFlash('Produit supprime definitivement.');
+        AuditLog::log('product_hard_delete', 'product', $id);
         Flight::redirect('/products');
     }
 }

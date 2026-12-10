@@ -3,20 +3,21 @@
 
 <?php startSession(); $u = currentUser(); ?>
 <?php if ($u['role'] === 'gestionnaire' || $u['role'] === 'administrateur'): ?>
-    <p><a href="/clients/new">Ajouter un client</a></p>
+    <p><a href="/clients/new" class="btn ">Ajouter un client</a></p>
 <?php endif; ?>
 
 <form method="get" action="/">
     <p>
         Recherche : <input type="text" name="q" value="<?= htmlspecialchars($q) ?>">
        <button type="submit" class="btn">chercher</button>
-        <a href="/">Reinitialiser</a>
+        <a href="/" class="btn btn-secondary"> Reinitialiser</a>
     </p>
 </form>
 
 <?php if (count($customers) === 0): ?>
     <p>Aucun client ne correspond a la recherche.</p>
 <?php else: ?>
+    <div class="table-wrapper">
     <table>
         <tr>
             <th><?= sortLink('/', 'ID', 'id', $sort, $dir, ['q' => $q]) ?></th>
@@ -31,10 +32,11 @@
                 <td><?= $c['first_name'] . ' ' . $c['last_name'] ?></td>
                 <td><?= $c['email'] ?></td>
                 <td><?= $c['phone'] ?></td>
-                <td><a href="/clients/<?= $c['id'] ?>">Voir</a></td>
+                <td><a href="/clients/<?= $c['id'] ?>" class="btn btn-secondary ">Voir</a></td>
             </tr>
         <?php endforeach; ?>
     </table>
+        </div>
     <div class="pagination">
     <?php if ($page > 1): ?>
         <a href="/?page=<?= $page - 1 ?>&sort=<?= $sort ?>&dir=<?= $dir ?>&q=<?= urlencode($q) ?>">Precedent</a>

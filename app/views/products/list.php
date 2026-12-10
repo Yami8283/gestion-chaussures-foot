@@ -3,20 +3,21 @@
 
 <?php startSession(); $u = currentUser(); ?>
 <?php if ($u['role'] === 'gestionnaire' || $u['role'] === 'administrateur'): ?>
-    <p><a href="/products/new">Ajouter un produit</a></p>
+    <p><a href="/products/new" class="btn">Ajouter un produit</a></p>
 <?php endif; ?>
 
 <form method="get" action="/products">
     <p>
         Recherche : <input type="text" name="q" value="<?= htmlspecialchars($q) ?>">
         <button type="submit">Chercher</button>
-        <a href="/products">Reinitialiser</a>
+        <a href="/products" class="btn btn-secondary">Reinitialiser</a>
     </p>
 </form>
 
 <?php if (count($products) === 0): ?>
     <p>Aucun produit ne correspond a la recherche.</p>
 <?php else: ?>
+    <div class="table-wrapper">
     <table>
         <tr>
             <th><?= sortLink('/products', 'ID', 'id', $sort, $dir, ['q' => $q]) ?></th>
@@ -35,10 +36,11 @@
                 <td><?= $p['brand'] ?></td>
                 <td><?= number_format($p['price'], 2) ?> EUR</td>
                 <td><?= $p['stock'] ?></td>
-                <td><a href="/products/<?= $p['id'] ?>">Voir</a></td>
+                <td><a href="/products/<?= $p['id'] ?>" class="btn btn-secondary">Voir</a></td>
             </tr>
         <?php endforeach; ?>
     </table>
+    </div>
      <div class="pagination">
     <?php if ($page > 1): ?>
         <a href="/products?page=<?= $page - 1 ?>&sort=<?= $sort ?>&dir=<?= $dir ?>&q=<?= urlencode($q) ?>">Precedent</a>

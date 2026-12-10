@@ -3,12 +3,14 @@
 
 <?php startSession(); $u = currentUser(); ?>
 <?php if ($u['role'] === 'utilisateur' || $u['role'] === 'gestionnaire' || $u['role'] === 'administrateur'): ?>
-    <p><a href="/orders/new">Nouvelle commande</a></p>
+    <p><a href="/orders/new" class="btn">Nouvelle commande</a></p>
 <?php endif; ?>
 
 <form method="get" action="/orders">
     <p>
         Recherche (client) : <input type="text" name="q" value="<?= htmlspecialchars($q) ?>">
+    </p>
+    <p>
         Statut :
         <select name="status">
             <option value="">Tous</option>
@@ -17,8 +19,14 @@
             <option value="delivered" <?= $status === 'delivered' ? 'selected' : '' ?>>delivered</option>
             <option value="cancelled" <?= $status === 'cancelled' ? 'selected' : '' ?>>cancelled</option>
         </select>
-        <button type="submit">Filtrer</button>
-        <a href="/orders">Reinitialiser</a>
+    </p>
+    <p>
+        Du : <input type="date" name="date_from" value="<?= htmlspecialchars($date_from) ?>">
+        Au : <input type="date" name="date_to" value="<?= htmlspecialchars($date_to) ?>">
+    </p>
+    <p>
+        <button type="submit" class="btn">Filtrer</button>
+        <a href="/orders" class="btn btn-secondary">Reinitialiser</a>
     </p>
 </form>
 
@@ -27,11 +35,11 @@
 <?php else: ?>
     <table>
         <tr>
-            <th><?= sortLink('/orders', 'ID', 'id', $sort, $dir, ['q' => $q, 'status' => $status]) ?></th>
+            <th><?= sortLink('/orders', 'ID', 'id', $sort, $dir, ['q' => $q, 'status' => $status, 'date_from' => $date_from, 'date_to' => $date_to]) ?></th>
             <th>Client</th>
-            <th><?= sortLink('/orders', 'Statut', 'status', $sort, $dir, ['q' => $q, 'status' => $status]) ?></th>
-            <th><?= sortLink('/orders', 'Total', 'total', $sort, $dir, ['q' => $q, 'status' => $status]) ?></th>
-            <th><?= sortLink('/orders', 'Date', 'created_at', $sort, $dir, ['q' => $q, 'status' => $status]) ?></th>
+            <th><?= sortLink('/orders', 'Statut', 'status', $sort, $dir, ['q' => $q, 'status' => $status, 'date_from' => $date_from, 'date_to' => $date_to]) ?></th>
+            <th><?= sortLink('/orders', 'Total', 'total', $sort, $dir, ['q' => $q, 'status' => $status, 'date_from' => $date_from, 'date_to' => $date_to]) ?></th>
+            <th><?= sortLink('/orders', 'Date', 'created_at', $sort, $dir, ['q' => $q, 'status' => $status, 'date_from' => $date_from, 'date_to' => $date_to]) ?></th>
             <th></th>
         </tr>
         <?php foreach ($orders as $o): ?>
@@ -41,18 +49,19 @@
                 <td><?= $o['status'] ?></td>
                 <td><?= number_format($o['total'], 2) ?> EUR</td>
                 <td><?= $o['created_at'] ?></td>
-                <td><a href="/orders/<?= $o['id'] ?>">Voir</a></td>
+                <td><a href="/orders/<?= $o['id'] ?>" class="btn btn-secondary">Voir</a></td>
             </tr>
         <?php endforeach; ?>
     </table>
-        <div class="pagination">
-    <?php if ($page > 1): ?>
-        <a href="/orders?page=<?= $page - 1 ?>&sort=<?= $sort ?>&dir=<?= $dir ?>&q=<?= urlencode($q) ?>&status=<?= urlencode($status) ?>">Precedent</a>
-    <?php endif; ?>
-    <span>Page <?= $page ?> / <?= $totalPages ?> (<?= $total ?> clients)</span>
-    <?php if ($page < $totalPages): ?>
-        <a href="/orders?page=<?= $page + 1 ?>&sort=<?= $sort ?>&dir=<?= $dir ?>&q=<?= urlencode($q) ?>&status=<?= urlencode($status) ?>">Suivant</a>
-    <?php endif; ?>
-</div>
+
+    <div class="pagination">
+        <?php if ($page > 1): ?>
+            <a href="/orders?page=<?= $page - 1 ?>&sort=<?= $sort ?>&dir=<?= $dir ?>&q=<?= urlencode($q) ?>&status=<?= urlencode($status) ?>&date_from=<?= urlencode($date_from) ?>&date_to=<?= urlencode($date_to) ?>">Precedent</a>
+        <?php endif; ?>
+        <span>Page <?= $page ?> / <?= $totalPages ?> (<?= $total ?> commandes)</span>
+        <?php if ($page < $totalPages): ?>
+            <a href="/orders?page=<?= $page + 1 ?>&sort=<?= $sort ?>&dir=<?= $dir ?>&q=<?= urlencode($q) ?>&status=<?= urlencode($status) ?>&date_from=<?= urlencode($date_from) ?>&date_to=<?= urlencode($date_to) ?>">Suivant</a>
+        <?php endif; ?>
+    </div>
 <?php endif; ?>
 <?php require __DIR__ . '/../footer.php'; ?>

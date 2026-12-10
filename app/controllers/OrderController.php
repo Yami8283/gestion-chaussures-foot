@@ -2,27 +2,31 @@
 
 class OrderController
 {
-            public function index()
+    public function index()
     {
         $q = isset($_GET['q']) ? trim($_GET['q']) : '';
         $status = isset($_GET['status']) ? $_GET['status'] : '';
+        $dateFrom = isset($_GET['date_from']) ? $_GET['date_from'] : '';
+        $dateTo = isset($_GET['date_to']) ? $_GET['date_to'] : '';
         $sort = isset($_GET['sort']) ? $_GET['sort'] : 'id';
         $dir = isset($_GET['dir']) ? $_GET['dir'] : 'asc';
         $page = isset($_GET['page']) ? max(1, (int) $_GET['page']) : 1;
         $perPage = 10;
 
-        $total = Order::countSearch($q, $status);
+        $total = Order::countSearch($q, $status, $dateFrom, $dateTo);
         $totalPages = max(1, (int) ceil($total / $perPage));
         if ($page > $totalPages) {
             $page = $totalPages;
         }
 
-        $orders = Order::search($q, $status, $sort, $dir, $page, $perPage);
+        $orders = Order::search($q, $status, $dateFrom, $dateTo, $sort, $dir, $page, $perPage);
 
         Flight::render('orders/list', [
             'orders' => $orders,
             'q' => $q,
             'status' => $status,
+            'date_from' => $dateFrom,
+            'date_to' => $dateTo,
             'sort' => $sort,
             'dir' => $dir,
             'page' => $page,
@@ -36,14 +40,15 @@ class OrderController
         $order = Order::find($id);
 
         if (!$order) {
-            Flight::halt(404, '<h1>404 - Commande introuvable</h1><p><a href="/orders">Retour a la liste</a></p>');
+            Flight::render('error', ['code' => 404, 'title' => 'Commande introuvable', 'message' => 'Cette commande n\'existe pas ou a ete supprimee.', 'backUrl' => '/orders']);
+            exit;
         }
 
         $lines = Order::lines($id);
         Flight::render('orders/show', ['order' => $order, 'lines' => $lines]);
     }
 
-        public function createForm()
+    public function createForm()
     {
         $customers = Customer::all();
         $products = Product::all();
@@ -112,12 +117,13 @@ class OrderController
         return $errors;
     }
 
-        public function statusForm($id)
+    public function statusForm($id)
     {
         $order = Order::find($id);
 
         if (!$order) {
-            Flight::halt(404, '<h1>404 - Commande introuvable</h1><p><a href="/orders">Retour a la liste</a></p>');
+            Flight::render('error', ['code' => 404, 'title' => 'Commande introuvable', 'message' => 'Cette commande n\'existe pas ou a ete supprimee.', 'backUrl' => '/orders']);
+            exit;
         }
 
         $user = currentUser();
@@ -125,7 +131,8 @@ class OrderController
         $isManager = ($user['role'] === 'gestionnaire' || $user['role'] === 'administrateur');
 
         if (!$isOwner && !$isManager) {
-            Flight::halt(403, '<h1>403 - Acces refuse</h1><p><a href="/orders">Retour</a></p>');
+            Flight::render('error', ['code' => 403, 'title' => 'Acces refuse', 'message' => 'Vous n\'avez pas les droits pour cette action.', 'backUrl' => '/orders']);
+            exit;
         }
 
         Flight::render('orders/status', ['order' => $order, 'isManager' => $isManager]);
@@ -136,7 +143,8 @@ class OrderController
         $order = Order::find($id);
 
         if (!$order) {
-            Flight::halt(404, '<h1>404 - Commande introuvable</h1><p><a href="/orders">Retour a la liste</a></p>');
+            Flight::render('error', ['code' => 404, 'title' => 'Commande introuvable', 'message' => 'Cette commande n\'existe pas ou a ete supprimee.', 'backUrl' => '/orders']);
+            exit;
         }
 
         $user = currentUser();
@@ -144,20 +152,24 @@ class OrderController
         $isManager = ($user['role'] === 'gestionnaire' || $user['role'] === 'administrateur');
 
         if (!$isOwner && !$isManager) {
-            Flight::halt(403, '<h1>403 - Acces refuse</h1><p><a href="/orders">Retour</a></p>');
+            Flight::render('error', ['code' => 403, 'title' => 'Acces refuse', 'message' => 'Vous n\'avez pas les droits pour cette action.', 'backUrl' => '/orders']);
+            exit;
         }
 
         $allowed = ['draft', 'validated', 'delivered', 'cancelled'];
         if (!in_array($_POST['status'], $allowed)) {
-            Flight::halt(400, '<h1>400 - Statut invalide</h1><p><a href="/orders">Retour</a></p>');
+            Flight::render('error', ['code' => 400, 'title' => 'Statut invalide', 'message' => 'Le statut envoye n\'est pas valide.', 'backUrl' => '/orders']);
+            exit;
         }
 
         if ($_POST['status'] === 'cancelled' && !$isManager) {
-            Flight::halt(403, '<h1>403 - Seul un gestionnaire peut annuler une commande</h1><p><a href="/orders">Retour</a></p>');
+            Flight::render('error', ['code' => 403, 'title' => 'Acces refuse', 'message' => 'Seul un gestionnaire peut annuler une commande.', 'backUrl' => '/orders']);
+            exit;
         }
 
         Order::updateStatus($id, $_POST['status']);
         setFlash('Statut de la commande modifie.');
+        AuditLog::log('order_status_change', 'order', $id, 'Ancien : ' . $order['status'] . ' -> Nouveau : ' . $_POST['status']);
         Flight::redirect('/orders/' . $id);
     }
 }

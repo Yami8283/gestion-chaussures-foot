@@ -15,6 +15,9 @@
         <a href="/profile">Profil</a>
         <a href="/products">Produits</a>
         <a href="/orders">Commandes</a>
+        <?php if ($u['role'] === 'administrateur'): ?>
+            <a href="/admin/journal">Journal</a>
+            <?php endif; ?>
         <span class="nav-right">
             <?= $u['name'] ?> (<?= $u['role'] ?>) — <a href="/logout">Deconnexion</a>
         </span>

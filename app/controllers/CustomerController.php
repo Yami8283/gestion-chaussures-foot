@@ -2,7 +2,7 @@
 
 class CustomerController
 {
-            public function index()
+    public function index()
     {
         $q = isset($_GET['q']) ? trim($_GET['q']) : '';
         $sort = isset($_GET['sort']) ? $_GET['sort'] : 'id';
@@ -34,7 +34,8 @@ class CustomerController
         $customer = Customer::find($id);
 
         if (!$customer) {
-            Flight::halt(404, '<h1>404 - Client introuvable</h1><p><a href="/">Retour a la liste</a></p>');
+            Flight::render('error', ['code' => 404, 'title' => 'Client introuvable', 'message' => 'Ce client n\'existe pas ou a ete supprime.', 'backUrl' => '/']);
+            exit;
         }
 
         Flight::render('clients/show', ['customer' => $customer]);
@@ -64,7 +65,8 @@ class CustomerController
         $customer = Customer::find($id);
 
         if (!$customer) {
-            Flight::halt(404, '<h1>404 - Client introuvable</h1><p><a href="/">Retour a la liste</a></p>');
+            Flight::render('error', ['code' => 404, 'title' => 'Client introuvable', 'message' => 'Ce client n\'existe pas ou a ete supprime.', 'backUrl' => '/']);
+            exit;
         }
 
         Flight::render('clients/form', ['customer' => $customer, 'data' => null, 'errors' => []]);
@@ -91,7 +93,8 @@ class CustomerController
         $customer = Customer::find($id);
 
         if (!$customer) {
-            Flight::halt(404, '<h1>404 - Client introuvable</h1><p><a href="/">Retour a la liste</a></p>');
+            Flight::render('error', ['code' => 404, 'title' => 'Client introuvable', 'message' => 'Ce client n\'existe pas ou a ete supprime.', 'backUrl' => '/']);
+            exit;
         }
 
         Flight::render('clients/delete', ['customer' => $customer]);
@@ -101,10 +104,11 @@ class CustomerController
     {
         Customer::softDelete($id);
         setFlash('Client supprime.');
+        AuditLog::log('customer_soft_delete', 'customer', $id);
         Flight::redirect('/');
     }
 
-       private function validate($data)
+    private function validate($data)
     {
         $errors = [];
 
@@ -121,12 +125,13 @@ class CustomerController
         return $errors;
     }
 
-        public function hardDeleteForm($id)
+    public function hardDeleteForm($id)
     {
         $customer = Customer::find($id);
 
         if (!$customer) {
-            Flight::halt(404, '<h1>404 - Client introuvable</h1><p><a href="/">Retour a la liste</a></p>');
+            Flight::render('error', ['code' => 404, 'title' => 'Client introuvable', 'message' => 'Ce client n\'existe pas ou a ete supprime.', 'backUrl' => '/']);
+            exit;
         }
 
         Flight::render('clients/hard_delete', ['customer' => $customer]);
@@ -140,11 +145,13 @@ class CustomerController
         $orderCount = $stmt->fetchColumn();
 
         if ($orderCount > 0) {
-            Flight::halt(409, '<h1>409 - Suppression impossible</h1><p>Ce client a des commandes liees. Supprimez ou reassignez-les d\'abord.</p><p><a href="/clients/' . $id . '">Retour</a></p>');
+            Flight::render('error', ['code' => 409, 'title' => 'Suppression impossible', 'message' => 'Ce client a des commandes liees. Supprimez ou reassignez-les d\'abord.', 'backUrl' => '/clients/' . $id]);
+            exit;
         }
 
         Customer::hardDelete($id);
         setFlash('Client supprime definitivement.');
+        AuditLog::log('customer_hard_delete', 'customer', $id);
         Flight::redirect('/');
     }
 }

@@ -1,5 +1,5 @@
 <?php require __DIR__ . '/../header.php'; ?>
-<p class="breadcrumb"><a href="/">Clients</a> &gt; Jean Rakoto</p>
+<p class="breadcrumb"><a href="/products">Produits</a> &gt; <?= $product && isset($product['id']) ? 'Modifier' : 'Nouveau' ?></p>
 <h1><?= $product && isset($product['id']) ? 'Modifier un produit' : 'Nouveau produit' ?></h1>
 
 <?php
@@ -44,6 +44,6 @@ $action = $id ? '/products/' . $id . '/edit' : '/products/new';
            <span class="error">✖ <?= $errors['name'] ?></span>
         <?php endif; ?>
     </p>
-    <p><button type="submit">Enregistrer</button> <a href="/products">Annuler</a></p>
+    <p><button type="submit">Enregistrer</button> <a href="<?= $id ? '/products/' . $id : '/products' ?>" class="btn btn-danger">Annuler</a></p>
 </form>
 <?php require __DIR__ . '/../footer.php'; ?>

@@ -19,11 +19,13 @@ class AuthController
         $user = $stmt->fetch();
 
         if (!$user || !password_verify($password, $user['password_hash'])) {
+            AuditLog::log('login_failed', 'user', null, 'Email tente : ' . $email);
             Flight::render('auth/login', ['error' => 'Identifiants incorrects.', 'email' => $email]);
             return;
         }
 
         $_SESSION['user_id'] = $user['id'];
+        AuditLog::log('login_success', 'user', $user['id']);
                 setFlash('Connexion reussie.');
                 
         Flight::redirect('/');

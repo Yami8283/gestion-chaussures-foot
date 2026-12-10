@@ -1,5 +1,5 @@
 <?php require __DIR__ . '/../header.php'; ?>
-<p class="breadcrumb"><a href="/">Clients</a> &gt; Jean Rakoto</p>
+<p class="breadcrumb"><a href="/orders">Commandes</a> &gt; Nouvelle commande</p>
 <h1>Nouvelle commande</h1>
 
 <?php if (count($errors) > 0): ?>
@@ -28,7 +28,7 @@
     <p><button type="button" onclick="addLine()">Ajouter une ligne</button></p>
     <p><strong>Total estime :</strong> <span id="total">0.00</span> EUR</p>
 
-    <p><button type="submit">Enregistrer</button> <a href="/orders">Annuler</a></p>
+    <p><button type="submit">Enregistrer</button> <a href="/orders" class="btn btn-danger">Annuler</a></p>
 </form>
 
 <script>
