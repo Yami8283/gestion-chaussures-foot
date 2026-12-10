@@ -12,3 +12,4 @@
 </form>
 
 <p><a href="/register">Creer un compte</a></p>
+<p><a href="/forgot-password">Mot de passe oublie ?</a></p>

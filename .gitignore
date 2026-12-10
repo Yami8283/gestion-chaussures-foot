@@ -1,6 +1,7 @@
 /vendor/
 /data/*.db
 /data/*.sqlite
+/data/*.log
 .env
 .DS_Store
 Thumbs.db

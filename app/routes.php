@@ -15,12 +15,19 @@ require __DIR__ . '/models/Order.php';
 require __DIR__ . '/controllers/OrderController.php';
 require __DIR__ . '/models/AuditLog.php';
 require __DIR__ . '/controllers/AdminLogController.php';
+require __DIR__ . '/models/PasswordReset.php';
+require __DIR__ . '/controllers/PasswordResetController.php';
 
 Flight::route('GET /login', [AuthController::class, 'loginForm']);
 Flight::route('POST /login', [AuthController::class, 'login']);
 Flight::route('GET /logout', [AuthController::class, 'logout']);
 Flight::route('GET /register', [AuthController::class, 'registerForm']);
 Flight::route('POST /register', [AuthController::class, 'register']);
+
+Flight::route('GET /forgot-password', [PasswordResetController::class, 'requestForm']);
+Flight::route('POST /forgot-password', [PasswordResetController::class, 'request']);
+Flight::route('GET /reset-password/@token', [PasswordResetController::class, 'resetForm']);
+Flight::route('POST /reset-password/@token', [PasswordResetController::class, 'reset']);
 
 Flight::route('GET /', function () {
     requireLogin();
