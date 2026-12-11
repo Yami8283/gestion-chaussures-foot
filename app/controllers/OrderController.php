@@ -35,7 +35,7 @@ class OrderController
         ]);
     }
 
-    public function show($id)
+        public function show($id)
     {
         $order = Order::find($id);
 
@@ -45,7 +45,9 @@ class OrderController
         }
 
         $lines = Order::lines($id);
-        Flight::render('orders/show', ['order' => $order, 'lines' => $lines]);
+        $history = Order::statusHistory($id);
+
+        Flight::render('orders/show', ['order' => $order, 'lines' => $lines, 'history' => $history]);
     }
 
     public function createForm()
@@ -147,7 +149,7 @@ if ($user['email_verified_at'] === null) {
         Flight::render('orders/status', ['order' => $order, 'isManager' => $isManager]);
     }
 
-    public function updateStatus($id)
+        public function updateStatus($id)
     {
         $order = Order::find($id);
 
@@ -165,20 +167,37 @@ if ($user['email_verified_at'] === null) {
             exit;
         }
 
+        $oldStatus = $order['status'];
+        $newStatus = $_POST['status'] ?? '';
+
         $allowed = ['draft', 'validated', 'delivered', 'cancelled'];
-        if (!in_array($_POST['status'], $allowed)) {
-            Flight::render('error', ['code' => 400, 'title' => 'Statut invalide', 'message' => 'Le statut envoye n\'est pas valide.', 'backUrl' => '/orders']);
+        if (!in_array($newStatus, $allowed)) {
+            Flight::render('error', ['code' => 400, 'title' => 'Statut invalide', 'message' => 'Le statut envoye n\'est pas valide.', 'backUrl' => '/orders/' . $id]);
             exit;
         }
 
-        if ($_POST['status'] === 'cancelled' && !$isManager) {
-            Flight::render('error', ['code' => 403, 'title' => 'Acces refuse', 'message' => 'Seul un gestionnaire peut annuler une commande.', 'backUrl' => '/orders']);
+        $transitions = [
+            'draft' => ['validated', 'cancelled'],
+            'validated' => ['delivered', 'cancelled'],
+            'delivered' => [],
+            'cancelled' => [],
+        ];
+
+        if (!in_array($newStatus, $transitions[$oldStatus])) {
+            Flight::render('error', ['code' => 403, 'title' => 'Transition non autorisee', 'message' => 'Impossible de passer de ' . $oldStatus . ' a ' . $newStatus . '.', 'backUrl' => '/orders/' . $id]);
             exit;
         }
 
-        Order::updateStatus($id, $_POST['status']);
+        if ($newStatus === 'cancelled' && !$isManager) {
+            Flight::render('error', ['code' => 403, 'title' => 'Acces refuse', 'message' => 'Seul un gestionnaire peut annuler une commande.', 'backUrl' => '/orders/' . $id]);
+            exit;
+        }
+
+        Order::updateStatus($id, $newStatus);
+        Order::addStatusHistory($id, $oldStatus, $newStatus, $user['id']);
+        AuditLog::log('order_status_change', 'order', $id, $oldStatus . ' -> ' . $newStatus);
+
         setFlash('Statut de la commande modifie.');
-        AuditLog::log('order_status_change', 'order', $id, 'Ancien : ' . $order['status'] . ' -> Nouveau : ' . $_POST['status']);
         Flight::redirect('/orders/' . $id);
     }
-}
+    }

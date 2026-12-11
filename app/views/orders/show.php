@@ -22,5 +22,21 @@
 </table>
     </div>
 <p class="mt-lg"><a href="/orders/<?= $order['id'] ?>/status" class="btn">Changer le statut</a></p>
+<h2>Historique des statuts</h2>
+<?php if (count($history) === 0): ?>
+    <p>Aucun changement de statut enregistre.</p>
+<?php else: ?>
+    <table>
+        <tr><th>Date</th><th>Ancien statut</th><th>Nouveau statut</th><th>Par</th></tr>
+        <?php foreach ($history as $h): ?>
+            <tr>
+                <td><?= $h['created_at'] ?></td>
+                <td><?= $h['old_status'] ?? '-' ?></td>
+                <td><?= $h['new_status'] ?></td>
+                <td><?= $h['user_name'] ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </table>
+<?php endif; ?>
 <p class="mt-lg"><a href="/orders" class="btn btn-secondary">Retour a la liste</a></p>
 <?php require __DIR__ . '/../footer.php'; ?>

@@ -165,4 +165,23 @@ $params[] = '%' . strtolower($q) . '%';
         $stmt->execute($params);
         return (int) $stmt->fetchColumn();
     }
+
+        public static function addStatusHistory($orderId, $oldStatus, $newStatus, $userId)
+    {
+        $pdo = getDb();
+        $stmt = $pdo->prepare('INSERT INTO order_status_history (order_id, old_status, new_status, user_id) VALUES (?, ?, ?, ?)');
+        $stmt->execute([$orderId, $oldStatus, $newStatus, $userId]);
+    }
+
+    public static function statusHistory($orderId)
+    {
+        $pdo = getDb();
+        $stmt = $pdo->prepare('SELECT order_status_history.*, users.name AS user_name
+                               FROM order_status_history
+                               JOIN users ON users.id = order_status_history.user_id
+                               WHERE order_id = ?
+                               ORDER BY order_status_history.id ASC');
+        $stmt->execute([$orderId]);
+        return $stmt->fetchAll();
+    }
 }
