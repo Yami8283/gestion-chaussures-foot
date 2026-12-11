@@ -1,6 +1,6 @@
 <?php require __DIR__ . '/../header.php'; ?>
 <h1>Mon profil</h1>
-
+    <p><a href="/profile/preferences" class="btn btn-secondary">Mes preferences</a></p>
 <?php if ($success !== null): ?>
     <p style="color:green"><?= $success ?></p>
 <?php endif; ?>

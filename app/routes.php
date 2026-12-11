@@ -19,6 +19,9 @@ require __DIR__ . '/models/PasswordReset.php';
 require __DIR__ . '/controllers/PasswordResetController.php';
 require __DIR__ . '/models/EmailVerification.php';
 require __DIR__ . '/controllers/EmailVerificationController.php';
+require __DIR__ . '/models/UserPreference.php';
+require __DIR__ . '/controllers/PreferenceController.php';
+require __DIR__ . '/lang.php';
 
 Flight::route('GET /login', [AuthController::class, 'loginForm']);
 Flight::route('POST /login', [AuthController::class, 'login']);
@@ -248,4 +251,14 @@ Flight::route('GET /admin/trash/orders/@id/restore', function ($id) {
     requireLogin();
     requireRole('administrateur');
     (new TrashController())->restoreOrder($id);
+});
+
+Flight::route('GET /profile/preferences', function () {
+    requireLogin();
+    (new PreferenceController())->show();
+});
+
+Flight::route('POST /profile/preferences', function () {
+    requireLogin();
+    (new PreferenceController())->update();
 });

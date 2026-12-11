@@ -10,11 +10,11 @@
 <body>
 <nav>
     <?php if ($u): ?>
-        <a href="/">Clients</a>
-        <a href="/dashboard">Tableau de bord</a>
-        <a href="/profile">Profil</a>
-        <a href="/products">Produits</a>
-        <a href="/orders">Commandes</a>
+        <a href="/"><?= t('clients') ?></a>
+        <a href="/dashboard"><?= t('dashboard') ?></a>
+        <a href="/profile"><?= t('profile') ?></a>
+        <a href="/products"><?= t('products') ?></a>
+        <a href="/orders"><?= t('orders') ?></a>
         <?php if ($u['role'] === 'administrateur'): ?>
             <a href="/admin/journal">Journal</a>
             <?php endif; ?>
