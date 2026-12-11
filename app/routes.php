@@ -222,3 +222,30 @@ Flight::route('POST /profile/info', function () {
 Flight::route('GET /verify-email/@token', [EmailVerificationController::class, 'verify']);
 Flight::route('GET /resend-verification', [EmailVerificationController::class, 'resendForm']);
 Flight::route('POST /resend-verification', [EmailVerificationController::class, 'resend']);
+
+require __DIR__ . '/models/Trash.php';
+require __DIR__ . '/controllers/TrashController.php';
+
+Flight::route('GET /admin/trash', function () {
+    requireLogin();
+    requireRole('administrateur');
+    (new TrashController())->index();
+});
+
+Flight::route('GET /admin/trash/customers/@id/restore', function ($id) {
+    requireLogin();
+    requireRole('administrateur');
+    (new TrashController())->restoreCustomer($id);
+});
+
+Flight::route('GET /admin/trash/products/@id/restore', function ($id) {
+    requireLogin();
+    requireRole('administrateur');
+    (new TrashController())->restoreProduct($id);
+});
+
+Flight::route('GET /admin/trash/orders/@id/restore', function ($id) {
+    requireLogin();
+    requireRole('administrateur');
+    (new TrashController())->restoreOrder($id);
+});

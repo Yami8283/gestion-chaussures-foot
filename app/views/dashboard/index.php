@@ -42,6 +42,35 @@
     <tr><td>delivered</td><td><?= $statusCounts['delivered'] ?></td></tr>
     <tr><td>cancelled</td><td><?= $statusCounts['cancelled'] ?></td></tr>
 </table>
+<h2>Alertes</h2>
+
+<?php if (count($lowStock) > 0): ?>
+    <div class="card" style="border-left: 4px solid #dc2626;">
+        <p><strong>⚠ Stock bas</strong> — <?= count($lowStock) ?> produit(s) avec un stock inferieur ou egal a 5.</p>
+        <ul>
+            <?php foreach ($lowStock as $p): ?>
+                <li><?= $p['name'] ?> — stock : <?= $p['stock'] ?></li>
+            <?php endforeach; ?>
+        </ul>
+        <p><a href="/products?q=" class="btn btn-secondary">Voir les produits</a></p>
+    </div>
+<?php endif; ?>
+
+<?php if (count($lateOrders) > 0): ?>
+    <div class="card" style="border-left: 4px solid #dc2626;">
+        <p><strong>⚠ Commandes en retard</strong> — <?= count($lateOrders) ?> commande(s) non livree(s) depuis plus de 7 jours.</p>
+        <ul>
+            <?php foreach ($lateOrders as $o): ?>
+                <li>Commande #<?= $o['id'] ?> — <?= $o['first_name'] . ' ' . $o['last_name'] ?> (<?= $o['status'] ?>)</li>
+            <?php endforeach; ?>
+        </ul>
+        <p><a href="/orders" class="btn btn-secondary">Voir les commandes</a></p>
+    </div>
+<?php endif; ?>
+
+<?php if (count($lowStock) === 0 && count($lateOrders) === 0): ?>
+    <p>Aucune alerte pour le moment.</p>
+<?php endif; ?>
 <h2>Commandes par statut</h2>
 <div class="card">
     <?php foreach ($statusCounts as $label => $value): ?>

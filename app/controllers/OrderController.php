@@ -183,6 +183,11 @@ if ($user['email_verified_at'] === null) {
             'cancelled' => [],
         ];
 
+                if (!isset($transitions[$oldStatus])) {
+            Flight::render('error', ['code' => 400, 'title' => 'Statut inconnu', 'message' => 'Le statut actuel de la commande est inconnu : ' . $oldStatus, 'backUrl' => '/orders/' . $id]);
+            exit;
+        }
+        
         if (!in_array($newStatus, $transitions[$oldStatus])) {
             Flight::render('error', ['code' => 403, 'title' => 'Transition non autorisee', 'message' => 'Impossible de passer de ' . $oldStatus . ' a ' . $newStatus . '.', 'backUrl' => '/orders/' . $id]);
             exit;

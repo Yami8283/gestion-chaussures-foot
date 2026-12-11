@@ -46,7 +46,7 @@ class Order
         }
 
         $stmt = $pdo->prepare('INSERT INTO orders (customer_id, user_id, status, total) VALUES (?, ?, ?, ?)');
-        $stmt->execute([$customerId, $userId, 'en_attente', $total]);
+        $stmt->execute([$customerId, $userId, 'draft', $total]);
         $orderId = $pdo->lastInsertId();
 
         $stmtLine = $pdo->prepare('INSERT INTO order_lines (order_id, product_id, quantity, unit_price) VALUES (?, ?, ?, ?)');
@@ -182,6 +182,20 @@ $params[] = '%' . strtolower($q) . '%';
                                WHERE order_id = ?
                                ORDER BY order_status_history.id ASC');
         $stmt->execute([$orderId]);
+        return $stmt->fetchAll();
+    }
+        public static function lateOrders($days = 7)
+    {
+        $pdo = getDb();
+        $dateLimit = date('Y-m-d H:i:s', strtotime('-' . $days . ' days'));
+        $stmt = $pdo->prepare('SELECT orders.*, customers.first_name, customers.last_name
+                               FROM orders
+                               JOIN customers ON customers.id = orders.customer_id
+                               WHERE orders.deleted_at IS NULL
+                                 AND orders.status NOT IN (\'delivered\', \'cancelled\')
+                                 AND orders.created_at < ?
+                               ORDER BY orders.created_at ASC');
+        $stmt->execute([$dateLimit]);
         return $stmt->fetchAll();
     }
 }

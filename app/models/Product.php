@@ -108,4 +108,12 @@ class Product
         $stmt->execute($params);
         return (int) $stmt->fetchColumn();
     }
+
+        public static function lowStock($threshold = 5)
+    {
+        $pdo = getDb();
+        $stmt = $pdo->prepare('SELECT * FROM products WHERE deleted_at IS NULL AND stock <= ? ORDER BY stock ASC');
+        $stmt->execute([$threshold]);
+        return $stmt->fetchAll();
+    }
 }
