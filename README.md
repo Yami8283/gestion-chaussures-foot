@@ -56,6 +56,7 @@ et vérifier que la liste des clients s'affiche.
 - Menu commun (header/footer)
 - Une adresse par écran
 - Page 404 globale
+- Page 500 personnalisée (message clair, sans trace technique)
 - Fil d'Ariane sur les détails et formulaires
 - Lien de déconnexion visible
 - Détection de l'état en ligne / hors ligne (bandeau + blocage de l'envoi)
@@ -102,7 +103,7 @@ et vérifier que la liste des clients s'affiche.
 - Messages de succès (✔) et d'erreur (✖)
 - Erreurs affichées près des champs
 - Saisie conservée après une erreur
-- Protection contre le double envoi (bouton désactivé)
+- Protection contre le double envoi (bouton désactivé + jeton CSRF)
 - États : liste vide, chargement, succès, erreur
 - Aucune trace technique affichée à l'utilisateur
 
@@ -124,9 +125,9 @@ et vérifier que la liste des clients s'affiche.
 - `app/models/` : modèles (Customer, Product, Category, Order, AuditLog, Trash, UserPreference, PasswordReset, EmailVerification)
 - `app/views/` : vues (header, footer, 404, error, auth, clients, products, orders, dashboard, profile, trash, admin)
 - `database/` : scripts SQL (`schema.sql`, `seed.sql`)
-- `data/` : base SQLite et log des e-mails simulés (non versionnés)
+- `data/` : base SQLite et log des e-mails simulés 
 - `init_db.php` : script de création de la base
-- `docs/` : maquettes et schéma du modèle (si ajoutés)
+- `docs/` : maquettes et schéma du modèle 
 
 ## Notes
 - Les vues sont cherchées dans `app/views/` (configuré dans `public/index.php`).
