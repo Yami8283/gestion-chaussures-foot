@@ -7,6 +7,7 @@
 <?php endif; ?>
 
 <form method="get" action="/orders">
+    <input type="hidden" name="csrf_token" value="<?= generateCsrfToken() ?>">
     <p>
         Recherche (client) : <input type="text" name="q" value="<?= htmlspecialchars($q) ?>">
     </p>

@@ -2,6 +2,7 @@
 <h1>Mes preferences</h1>
 
 <form method="post" action="/profile/preferences" onsubmit="return disableButton(this)">
+    <input type="hidden" name="csrf_token" value="<?= generateCsrfToken() ?>">
     <p>
         Langue :
         <select name="language">
@@ -18,5 +19,7 @@
     <p><button type="submit" class="btn">Enregistrer</button></p>
 </form>
 
-<p><a href="/profile">Retour au profil</a></p>
+<div class="actions" style="margin-top: 32px;">
+    <a href="/profile" class="btn btn-secondary">Retour au profil</a>
+</div>
 <?php require __DIR__ . '/../footer.php'; ?>

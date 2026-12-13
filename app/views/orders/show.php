@@ -1,11 +1,24 @@
 <?php require __DIR__ . '/../header.php'; ?>
 <p class="breadcrumb"><a href="/orders">Commandes</a> &gt; Commande #<?= $order['id'] ?></p>
 <h1>Commande #<?= $order['id'] ?></h1>
-
-<p><strong>Client :</strong> <?= $order['first_name'] . ' ' . $order['last_name'] ?></p>
-<p><strong>Statut :</strong> <?= $order['status'] ?></p>
-<p><strong>Total :</strong> <?= number_format($order['total'], 2) ?> EUR</p>
-<p><strong>Date :</strong> <?= $order['created_at'] ?></p>
+<div class="detail-grid">
+    <div class="detail-item">
+        <strong>Client</strong>
+        <span> <?= $order['first_name'] . ' ' . $order['last_name'] ?></span>
+    </div>
+    <div class="detail-item">
+        <strong>Statut</strong>
+        <span></strong> <?= $order['status'] ?></span>
+    </div>
+    <div class="detail-item">
+        <strong>Total</strong>
+        <span></strong> <?= number_format($order['total'], 2) ?> EUR</span>
+    </div>
+    <div class="detail-item">
+        <strong>Date</strong>
+        <span></strong> <?= $order['created_at'] ?></span>
+    </div>
+</div>
 
 <h2>Lignes</h2>
 <div class="table-wrapper">
@@ -24,7 +37,7 @@
 <p class="mt-lg"><a href="/orders/<?= $order['id'] ?>/status" class="btn">Changer le statut</a></p>
 <h2>Historique des statuts</h2>
 <?php if (count($history) === 0): ?>
-    <p>Aucun changement de statut enregistre.</p>
+    <p class="empty-state">Aucun changement de statut enregistre.</p>
 <?php else: ?>
     <table>
         <tr><th>Date</th><th>Ancien statut</th><th>Nouveau statut</th><th>Par</th></tr>

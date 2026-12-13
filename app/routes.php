@@ -191,6 +191,17 @@ Flight::route('GET /admin/journal', function () {
     (new AdminLogController())->index();
 });
 
+Flight::map('error', function ($exception) {
+    http_response_code(500);
+    Flight::render('error', [
+        'code' => 500,
+        'title' => 'Erreur interne',
+        'message' => 'Une erreur inattendue est survenue. Veuillez reessayer plus tard.',
+        'backUrl' => '/'
+    ]);
+    exit;
+});
+
 Flight::map('notFound', function () {
     Flight::render('404');
 });
@@ -261,4 +272,8 @@ Flight::route('GET /profile/preferences', function () {
 Flight::route('POST /profile/preferences', function () {
     requireLogin();
     (new PreferenceController())->update();
+});
+
+Flight::route('GET /test-500', function () {
+    undefined_function_test_500(); // Provoque l'erreur
 });

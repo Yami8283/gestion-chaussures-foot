@@ -4,6 +4,7 @@
 <p>Confirmer la suppression de <?= $product['name'] ?> ?</p>
 
 <form method="post" action="/products/<?= $product['id'] ?>/delete">
+    <input type="hidden" name="csrf_token" value="<?= generateCsrfToken() ?>">
     <button type="submit">Oui, supprimer</button>
 
 

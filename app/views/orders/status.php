@@ -5,6 +5,7 @@
 <p>Statut actuel : <strong><?= $order['status'] ?></strong></p>
 
 <form method="post" action="/orders/<?= $order['id'] ?>/status">
+    <input type="hidden" name="csrf_token" value="<?= generateCsrfToken() ?>">
     <p>Nouveau statut :
         <select name="status">
             <option value="draft">draft</option>

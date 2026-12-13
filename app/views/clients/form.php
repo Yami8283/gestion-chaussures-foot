@@ -9,6 +9,7 @@ $action = $id ? '/clients/' . $id . '/edit' : '/clients/new';
 ?>
 
 <form method="post" action="<?= $action ?>" onsubmit="return disableButton(this)">
+    <input type="hidden" name="csrf_token" value="<?= generateCsrfToken() ?>">
     <p>
         Prenom :
         <input type="text" name="first_name" value="<?= htmlspecialchars($values['first_name']) ?>">

@@ -6,6 +6,7 @@
 <?php endif; ?>
 
 <form method="post" action="/forgot-password" onsubmit="return disableButton(this)">
+    <input type="hidden" name="csrf_token" value="<?= generateCsrfToken() ?>">
     <p>
         Email :
         <input type="text" name="email" value="<?= htmlspecialchars($email) ?>">

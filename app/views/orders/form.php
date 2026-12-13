@@ -11,6 +11,7 @@
 <?php endif; ?>
 
 <form method="post" action="/orders/new" id="order-form">
+    <input type="hidden" name="csrf_token" value="<?= generateCsrfToken() ?>">
     <p>Client :
         <select name="customer_id">
             <option value="">-- choisir --</option>

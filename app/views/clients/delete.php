@@ -4,6 +4,7 @@
 <p>Confirmer la suppression de <?= $customer['first_name'] . ' ' . $customer['last_name'] ?> ?
 
 <form method="post" action="/clients/<?= $customer['id'] ?>/delete">
+    <input type="hidden" name="csrf_token" value="<?= generateCsrfToken() ?>">
     <button type="submit" class="btn">Supprimer</button>
 
 

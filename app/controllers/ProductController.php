@@ -49,6 +49,10 @@ class ProductController
 
     public function create()
     {
+        if (!verifyCsrfToken($_POST['csrf_token'] ?? '')) {
+    Flight::render('error', ['code' => 403, 'title' => 'Requete invalide', 'message' => 'Le jeton de securite est invalide ou a deja ete utilise.', 'backUrl' => '/']);
+    exit;
+}
         $errors = $this->validate($_POST);
 
         if (count($errors) > 0) {

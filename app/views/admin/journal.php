@@ -2,6 +2,7 @@
 <h1>Journal des actions</h1>
 
 <form method="get" action="/admin/journal">
+    <input type="hidden" name="csrf_token" value="<?= generateCsrfToken() ?>">
     <p>
         Action :
         <select name="action">
@@ -49,14 +50,20 @@
     </table>
 
     <div class="pagination">
-        <?php if ($page > 1): ?>
-            <a href="/admin/journal?page=<?= $page - 1 ?>&action=<?= urlencode($action) ?>&user_id=<?= urlencode($user_id) ?>&date_from=<?= urlencode($date_from) ?>&date_to=<?= urlencode($date_to) ?>">Precedent</a>
-        <?php endif; ?>
-        <span>Page <?= $page ?> / <?= $totalPages ?> (<?= $total ?> entrees)</span>
-        <?php if ($page < $totalPages): ?>
-            <a href="/admin/journal?page=<?= $page + 1 ?>&action=<?= urlencode($action) ?>&user_id=<?= urlencode($user_id) ?>&date_from=<?= urlencode($date_from) ?>&date_to=<?= urlencode($date_to) ?>">Suivant</a>
-        <?php endif; ?>
-    </div>
+    <?php if ($page > 1): ?>
+        <a href="/admin/journal?page=<?= $page - 1 ?>&action=<?= urlencode($action) ?>&user_id=<?= urlencode($user_id) ?>&date_from=<?= urlencode($date_from) ?>&date_to=<?= urlencode($date_to) ?>" class="btn btn-secondary">Precedent</a>
+    <?php else: ?>
+        <span class="btn btn-secondary" style="opacity: 0.5; cursor: not-allowed;">Precedent</span>
+    <?php endif; ?>
+
+    <span>Page <?= $page ?> / <?= $totalPages ?> (<?= $total ?> entrees)</span>
+
+    <?php if ($page < $totalPages): ?>
+        <a href="/admin/journal?page=<?= $page + 1 ?>&action=<?= urlencode($action) ?>&user_id=<?= urlencode($user_id) ?>&date_from=<?= urlencode($date_from) ?>&date_to=<?= urlencode($date_to) ?>" class="btn btn-secondary">Suivant</a>
+    <?php else: ?>
+        <span class="btn btn-secondary" style="opacity: 0.5; cursor: not-allowed;">Suivant</span>
+    <?php endif; ?>
+</div>
 <?php endif; ?>
 
 <?php require __DIR__ . '/../footer.php'; ?>

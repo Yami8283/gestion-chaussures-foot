@@ -7,6 +7,7 @@
 
 <?php if ($token !== null): ?>
     <form method="post" action="/reset-password/<?= $token ?>" onsubmit="return disableButton(this)">
+        <input type="hidden" name="csrf_token" value="<?= generateCsrfToken() ?>">
         <p>
             Nouveau mot de passe :
             <input type="password" name="password">

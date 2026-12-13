@@ -3,7 +3,7 @@
 
 <h2>Clients supprimes</h2>
 <?php if (count($customers) === 0): ?>
-    <p>Aucun client dans la corbeille.</p>
+    <p class="empty-state">Aucun client dans la corbeille.</p>
 <?php else: ?>
     <table>
         <tr><th>ID</th><th>Nom</th><th>Email</th><th>Supprime le</th><th></th></tr>
@@ -21,7 +21,7 @@
 
 <h2>Produits supprimes</h2>
 <?php if (count($products) === 0): ?>
-    <p>Aucun produit dans la corbeille.</p>
+    <p class="empty-state">Aucun produit dans la corbeille.</p>
 <?php else: ?>
     <table>
         <tr><th>ID</th><th>Nom</th><th>Categorie</th><th>Supprime le</th><th></th></tr>
@@ -39,7 +39,7 @@
 
 <h2>Commandes supprimees</h2>
 <?php if (count($orders) === 0): ?>
-    <p>Aucune commande dans la corbeille.</p>
+    <p class="empty-state">Aucune commande dans la corbeille.</p>
 <?php else: ?>
     <table>
         <tr><th>ID</th><th>Client</th><th>Statut</th><th>Total</th><th>Supprime le</th><th></th></tr>

@@ -9,6 +9,7 @@ $action = $id ? '/products/' . $id . '/edit' : '/products/new';
 ?>
 
 <form method="post" action="<?= $action ?>" onsubmit="return disableButton(this)">
+    <input type="hidden" name="csrf_token" value="<?= generateCsrfToken() ?>">
     <p>
         Categorie :
         <select name="category_id">

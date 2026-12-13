@@ -66,3 +66,21 @@ function getFlash()
     }
     return null;
 }
+
+function generateCsrfToken()
+{
+    startSession();
+    $token = bin2hex(random_bytes(32));
+    $_SESSION['csrf_token'] = $token;
+    return $token;
+}
+
+function verifyCsrfToken($token)
+{
+    startSession();
+    if (isset($_SESSION['csrf_token']) && $_SESSION['csrf_token'] === $token) {
+        unset($_SESSION['csrf_token']); // Le jeton est à usage unique
+        return true;
+    }
+    return false;
+}
